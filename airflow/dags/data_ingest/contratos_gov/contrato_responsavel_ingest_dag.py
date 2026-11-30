@@ -18,8 +18,9 @@ publicação reprova bundle que exponha a coluna a consumidor de nível menor
 
 Cada linha é a designação de uma pessoa para uma função no contrato (funcao_id,
 com portaria e período de atuação), e a chave é só id, como o catálogo declara.
-A amostra de 2026-09-15 teve de 0 a 4 responsáveis por contrato: contrato sem
-responsável conta como contrato vazio e não interrompe o bloco.
+Na medição de 2026-11-30 (50 contratos do MGI), 10 contratos não tinham
+responsável e os demais tinham de 1 a 23: contrato sem responsável conta como
+contrato vazio e não interrompe o bloco.
 
 O payload já traz contrato_id; o valor da URL deve coincidir com ele em toda
 linha, e a divergência falha antes da escrita, porque apontaria o responsável
@@ -31,13 +32,16 @@ warehouse recusa a mesma chave duas vezes no mesmo comando, e descartar
 esconderia o caso.
 
 Os nove campos do payload são planos, então write_raw é chamado sem
-json_fields. A API recusou a conexão em 2026-11-25 e 2026-11-26, então o formato
-saiu do código-fonte público do Comprasnet Contratos (gitlab.com/comprasnet/
-contratos, master em adb9f9ee, Contratoresponsavel::responsavelAPI): contrato_id
-inteiro; funcao_id e instalacao_id trazem a descrição em texto, não o id, apesar
-do nome (instalação ausente vem como texto vazio); situacao vem como
-'Ativo'/'Inativo'; não há e-mail nem telefone. No object_storage, cada contrato
-tem arquivo próprio, para que as escritas do mesmo run não se sobrescrevam.
+json_fields. O formato saiu do código-fonte público do Comprasnet Contratos
+(gitlab.com/comprasnet/contratos, master em adb9f9ee,
+Contratoresponsavel::responsavelAPI), porque a API recusou conexões de 2026-11-25
+a 2026-11-26, e foi confirmado contra a API em 2026-11-30 (92 responsáveis de 12
+contratos da UG 201057): contrato_id inteiro; funcao_id e instalacao_id trazem a
+descrição em texto, não o id, apesar do nome (instalação ausente vem como texto
+vazio); situacao vem como 'Ativo'/'Inativo'; não há e-mail nem telefone. No
+object_storage, cada contrato tem arquivo próprio, para que as escritas do mesmo
+run não se sobrescrevam. A medição no warehouse está em
+docs/notas/contratos-gov-ingestao.md.
 
 A varredura completa leva milhares de chamadas e horas de execução, e não deve
 rodar na máquina do desenvolvedor: INGEST_MAX_CONTRATOS (definida só no

@@ -42,7 +42,8 @@ def task(dagbag: DagBag, task_id: str):
 
 def responsavel(numero: int, contrato_id: int = 2289) -> dict:
     """Responsável no formato de Contratoresponsavel::responsavelAPI do código
-    público do Comprasnet Contratos: nove campos planos, contrato_id inteiro,
+    público do Comprasnet Contratos, confirmado contra a API em 2026-11-30:
+    nove campos planos, contrato_id inteiro,
     funcao_id e instalacao_id como descrição em texto (instalação ausente vem
     como texto vazio) e situacao como 'Ativo'/'Inativo'. O dado pessoal está
     em usuario (CPF mascarado e nome completo)."""
@@ -198,8 +199,8 @@ def test_log_nao_expoe_dado_pessoal(
 def test_contrato_sem_responsavel_nao_grava_e_segue(
     dagbag: DagBag, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Contrato sem responsável é comum (a amostra vai de 0 a 4): conta como vazio
-    e não interrompe o bloco."""
+    """Contrato sem responsável é comum (10 de 50 na medição de 2026-11-30):
+    conta como vazio e não interrompe o bloco."""
     ingerir = task(dagbag, "ingest_contracts")
     cliente = MagicMock()
     cliente.listar_subrecurso.side_effect = [[], [responsavel(1, 2290)]]

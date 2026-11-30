@@ -283,6 +283,63 @@ execução (o `dt_ingest` é atualizado pelo upsert). O `object_storage` (um
 Parquet por contrato e por run, com a `observacao` inteira) é coberto por
 `test_cada_contrato_tem_arquivo_proprio_no_object_storage`.
 
+### Responsáveis: `id` sozinho, payload plano e dado pessoal em `usuario`
+
+`GET /api/contrato/{contrato_id}/responsaveis` responde sem token (200), em
+lista, sem paginação nem filtro de data. Entre 2026-11-25 e 2026-11-26 a API
+derrubou toda conexão HTTPS logo depois do handshake TLS, de várias redes; o
+formato foi tirado então do código-fonte público
+(gitlab.com/comprasnet/contratos, master em `adb9f9ee`,
+`Contratoresponsavel::responsavelAPI`) e confirmado contra a API em
+**2026-11-30**, quando ela voltou a responder.
+
+Os nove campos são planos: `id` e `contrato_id` como número; `usuario`,
+`funcao_id`, `instalacao_id`, `portaria`, `situacao`, `data_inicio` e
+`data_fim` como texto. Não há e-mail nem telefone.
+
+Medição de **2026-11-30** em 50 contratos do órgão 46000 (raws de ativos e
+inativos semeadas com a UG 201057: 115 ativos e 65 inativos), com
+`INGEST_MAX_CONTRATOS=50` no compose:
+
+| Contratos | Com responsável | Linhas | `id` distintos | `id` em mais de um contrato | Maior lote |
+|---|---|---|---|---|---|
+| 50 | 40 | 256 | 256 | 0 | 23 responsáveis |
+
+Daí as decisões da DAG:
+
+- a chave primária é só `id`, como o catálogo declara: na amostra, nenhum `id`
+  apareceu em mais de um contrato. Responsável sem `id` ou `id` repetido no
+  mesmo lote interrompe a execução;
+- o `contrato_id` do payload coincidiu com o da URL em todas as linhas; a
+  divergência falha antes da escrita, porque apontaria os dados pessoais de
+  alguém para outro contrato;
+- contrato sem responsável (10 dos 50) conta como vazio, não grava e não
+  interrompe o bloco. A issue citava de 0 a 4 por contrato; a amostra foi de 1 a
+  23 entre os que têm responsável;
+- nenhum campo é objeto ou lista, então `write_raw` é chamado sem `json_fields`;
+- `usuario` traz CPF mascarado pela própria API e nome completo
+  (`***.XXX.XXX-** - Nome`). A raw guarda como veio; a entidade é classificada
+  como `pessoal` no catálogo e a DAG só loga ids e contagens.
+
+Particularidades do payload que a Silver precisa tratar:
+
+- `funcao_id` e `instalacao_id`, apesar do nome, trazem a descrição em texto, não
+  um id (`Gestor`, `Fiscal Técnico`, `Fiscal Administrativo`, `Fiscal
+  Requisitante`, `Fiscal Setorial`, os substitutos de cada um e `Responsável no
+  Setor de Contratos`). Instalação ausente vem como texto vazio (`""`), não nulo:
+  71 de 92 linhas na verificação contra a API;
+- `situacao` é texto (`Ativo`/`Inativo`), não booleano;
+- `data_inicio` vem como `AAAA-MM-DD`; `data_fim` veio nula em toda a
+  verificação contra a API. O recorte por período é por essas duas datas;
+- contrato de unidade com sigilo não aparece no endpoint (filtro da origem).
+
+Conferido no backend `warehouse`: 256 linhas e 256 `id` distintos na raw, igual
+ao total que a DAG leu da API, em 88 s e 2 blocos. Três contratos batem com a
+API na mesma data, em quantidade e nos mesmos `id`: 107633 (12), 109701 (7) e
+119750 (9). `dt_ingest` e `contrato_id` estão preenchidos em toda linha, e a
+contagem se mantém depois de uma segunda execução (o `dt_ingest` é atualizado
+pelo upsert). O log completo da execução não contém CPF mascarado.
+
 ### Sobre o código do MGI: 46000, não 48000
 
 Na API do Contratos.gov.br, o órgão **46000** está presente na lista de órgãos
