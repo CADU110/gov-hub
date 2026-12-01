@@ -1,0 +1,98 @@
+site_name: Gov Hub BR — Ingestão do Contratos.gov.br
+site_description: >-
+  Apresentação do trabalho da equipe no Gov Hub BR: a ingestão da API do
+  Contratos.gov.br, sprint a sprint, com issues, PRs, commits e decisões.
+repo_url: https://github.com/GovHub-br/gov-hub
+repo_name: GovHub-br/gov-hub
+edit_uri: ""
+docs_dir: docs
+
+theme:
+  name: material
+  language: pt-BR
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - content.tabs.link
+    - search.highlight
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Modo escuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search:
+      lang: pt
+
+nav:
+  - Início: index.md
+  - O projeto: apresentacao/projeto.md
+  - Sprints:
+      - Visão geral: apresentacao/sprints/index.md
+      - Sprint 1: apresentacao/sprints/sprint-1.md
+      - Sprint 2: apresentacao/sprints/sprint-2.md
+      - Sprint 3: apresentacao/sprints/sprint-3.md
+      - Sprint 4: apresentacao/sprints/sprint-4.md
+  - Equipe e métricas: apresentacao/equipe.md
+  - Organização da equipe: apresentacao/organizacao.md
+  - Dificuldades: apresentacao/dificuldades.md
+  - Metodologia dos números: apresentacao/metodologia.md
+  - Referência técnica:
+      - Notas da ingestão: notas/contratos-gov-ingestao.md
+      - ADRs:
+          - Índice: adr/README.md
+          - "0000 — Por que ADRs": adr/0000-por-que-adrs.md
+          - "0001 — Airflow como orquestrador": adr/0001-airflow-como-orquestrador-de-fluxos-de-dados.md
+          - "0002 — dbt para transformação": adr/0002-dbt-como-ferramenta-de-transformacao-de-dados.md
+          - "0003 — Framework compartilhado": adr/0003-govhub-como-framework-compartilhado-de-dados.md
+          - "0004 — Monorepo": adr/0004-monorepo-como-estrategia-de-organizacao-de-codigo.md
+          - "0005 — Seleção de DAGs (dag_selector)": adr/0005-selecao-de-dags-por-dag-selector-antes-do-parsing.md
+          - "0006 — Arquitetura medallion": adr/0006-arquitetura-medallion.md
+          - "0007 — Nomenclatura das DAGs de ingestão": adr/0007-nomenclatura-pastas-dags-ingestao.md
+          - "0008 — Tags no Airflow": adr/0008-padrao-uso-tags-nomenclatura.md
+          - "0009 — Nomenclatura dos projetos dbt": adr/0009-nomenclatura-pastas-arquivos-dbt.md
+          - "0010 — Schemas e tabelas por camada": adr/0010-nomenclatura-schemas-tabelas-bronze-silver-gold.md
+          - "0011 — Motor de processamento agnóstico": adr/0011-arquitetura-agnostica-motor-processamento.md
+          - "0012 — Ingestão em object storage": adr/0012-ingestao-object-storage-vs-database.md
+          - "0013 — Metadados de tabelas": adr/0013-padrao-documentacao-metadados-tabelas.md
+          - "0014 — Documentação para o OpenMetadata": adr/0014-padrao-documentacao-dags-dbt-openmetadata.md
+          - "0015 — Extractor via Strategy": adr/0015-estrategia-extractors-via-strategy.md
+          - "0016 — Tipagem de Parquet": adr/0016-tipagem-parquet-staging-bronze.md
+          - "0017 — Chaves conformadas": adr/0017-chaves-conformadas-cruzamento-sistemas-estruturantes.md
+          - "0018 — DAGs de transformação": adr/0018-nomenclatura-execucao-dags-transformacao.md
+          - "0019 — Publicação de dashboards e relatórios": adr/0019-publicacao-dashboards-relatorios.md
+          - "0020 — Níveis de acesso": adr/0020-niveis-acesso-consumo-dados.md
+          - "0021 — Zona raw com backend intercambiável": adr/0021-zona-raw-com-backend-intercambiavel.md
+          - "0022 — Parquet com DuckDB e Assets": adr/0022-transformacao-parquet-com-duckdb-e-assets.md
+
+exclude_docs: |
+  adr/template.md

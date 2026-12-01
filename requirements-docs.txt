@@ -1,0 +1,4 @@
+# Dependências só do site de documentação (MkDocs). Não fazem parte do runtime
+# do Airflow, por isso ficam fora do pyproject.toml e do requirements.txt.
+mkdocs==1.6.1
+mkdocs-material==9.5.49
