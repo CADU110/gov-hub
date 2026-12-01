@@ -461,5 +461,13 @@ class TestDagSelector:
             assert selector.is_included(caminho), caminho.name
 
     def test_dag_futura_da_pasta_carrega_sem_editar_o_selector(self, selector) -> None:
-        """O lookahead não pode virar uma lista de exceções a manter à mão."""
-        assert selector.is_included(DAGS_FOLDER / "contrato_preposto_ingest_dag.py")
+        """O lookahead não pode virar uma lista de exceções a manter à mão.
+
+        O arquivo abaixo é da issue #31, que ainda não existe na pasta: o
+        `is_included` decide pelo caminho, não pelo disco. Trocar por uma DAG
+        já entregue faria o teste repetir o anterior e deixaria de guardar a
+        escolha.
+        """
+        assert selector.is_included(
+            DAGS_FOLDER / "contrato_despesa_acessoria_ingest_dag.py"
+        )
