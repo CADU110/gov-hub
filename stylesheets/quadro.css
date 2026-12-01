@@ -1,0 +1,205 @@
+/*
+ * Quadro navegavel para figuras grandes (ver docs/javascripts/quadro.js).
+ * A area tem altura fixa e recorta o conteudo: o desenho anda e amplia dentro
+ * dela, nunca empurrando o texto da pagina.
+ */
+
+/* O tema Material centraliza <figure> com flex, o que encolhe a moldura ate a
+   largura da barra de botoes. O quadro precisa da coluna inteira. */
+.md-typeset figure.quadro {
+  display: block;
+  width: 100%;
+  margin: 1.4em 0;
+}
+
+.quadro__moldura {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.25rem;
+  overflow: hidden;
+  background-color: var(--md-default-bg-color);
+}
+
+.quadro__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0.45rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  background-color: var(--md-default-bg-color);
+}
+
+.quadro__ajuda {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.62rem;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.quadro__controles {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: none;
+}
+
+.quadro__botao {
+  cursor: pointer;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.15rem;
+  background-color: transparent;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  line-height: 1;
+  padding: 0.28rem 0.45rem;
+}
+
+.quadro__botao:hover {
+  background-color: var(--md-accent-fg-color--transparent);
+  color: var(--md-accent-fg-color);
+}
+
+.quadro__nivel {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.66rem;
+  min-width: 3.4em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A malha de pontos indica que o plano continua alem do recorte -- a mesma
+   convencao visual de quadros brancos infinitos. */
+.quadro__area {
+  position: relative;
+  overflow: hidden;
+  height: min(70vh, 620px);
+  min-height: 320px;
+  cursor: grab;
+  touch-action: pan-y;
+  background-image: radial-gradient(var(--md-default-fg-color--lightest) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.quadro__area:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: -2px;
+}
+
+.quadro__area--arrastando {
+  cursor: grabbing;
+}
+
+.quadro__tela {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  will-change: transform;
+}
+
+/* O alvo ocupa o tamanho natural do plano; quem escala e o palco. */
+.quadro__tela > img,
+.quadro__tela > svg,
+.quadro__tela > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  border: 0;
+  background-color: #fff;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.quadro__dica {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.2rem;
+  background-color: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 0.7rem;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+.quadro__dica--visivel {
+  opacity: 1;
+}
+
+.quadro__moldura--cheia {
+  border: 0;
+  border-radius: 0;
+  height: 100%;
+}
+
+.quadro__moldura--cheia .quadro__area {
+  flex: 1;
+  height: auto;
+  max-height: none;
+}
+
+.md-typeset figure.quadro figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  color: var(--md-default-fg-color--light);
+}
+
+@media screen and (max-width: 60em) {
+  .quadro__ajuda {
+    display: none;
+  }
+  .quadro__barra {
+    justify-content: flex-end;
+  }
+  .quadro__area {
+    height: min(60vh, 420px);
+  }
+}
+
+@media print {
+  .quadro__barra,
+  .quadro__dica {
+    display: none;
+  }
+  .quadro__area {
+    height: auto;
+    overflow: visible;
+    background-image: none;
+  }
+  .quadro__tela {
+    position: static;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+  .quadro__tela > img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+/* Video em <figure>: o tema centraliza figuras com flex, e a figura encolhe ate
+   o conteudo -- um <video> sem dimensao declarada nasce com 300 px. A figura
+   precisa da coluna inteira e o video precisa preenche-la. */
+.md-typeset figure.midia {
+  display: block;
+  width: 100%;
+  margin: 1.4em 0;
+}
+
+.md-typeset figure.midia video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+  background-color: #000;
+}
