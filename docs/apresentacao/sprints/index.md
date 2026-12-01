@@ -2,7 +2,7 @@
 
 Os 13 integrantes trabalharam em **três trios e um quarteto**. Em cada
 sprint, cada grupo recebeu uma ou duas issues do épico do Contratos.gov.br.
-[Composição dos grupos](../equipe.md)
+[Composição dos grupos](../organizacao.md)
 
 ## Distribuição das issues
 
@@ -38,7 +38,7 @@ Um PR **aprovado** ainda aguarda merge. Um PR **aceito** já foi integrado.
 | 4 | [#33](https://github.com/GovHub-br/gov-hub/issues/33) `contrato_domicilio_bancario` | 1 | sim | [#79](https://github.com/GovHub-br/gov-hub/pull/79) | em revisão |
 | 4 | [#28](https://github.com/GovHub-br/gov-hub/issues/28) `contrato_responsavel` | 2 | sim | [#83](https://github.com/GovHub-br/gov-hub/pull/83) | em revisão |
 | 4 | [#29](https://github.com/GovHub-br/gov-hub/issues/29) `contrato_preposto` | 2 | sim | [#80](https://github.com/GovHub-br/gov-hub/pull/80) | em revisão |
-| 4 | [#27](https://github.com/GovHub-br/gov-hub/issues/27) `contrato_arquivo` | 3 | sim | — | em branch, API medida, 1 teste de integração falhou |
+| 4 | [#27](https://github.com/GovHub-br/gov-hub/issues/27) `contrato_arquivo` | 3 | sim | [#85](https://github.com/GovHub-br/gov-hub/pull/85) | em revisão, API medida, 1 teste de integração falhou |
 | 4 | [#30](https://github.com/GovHub-br/gov-hub/issues/30) `contrato_terceirizado` | 3 | sim | [#84](https://github.com/GovHub-br/gov-hub/pull/84) | em revisão, DAG habilitada no PR |
 | 4 | [#31](https://github.com/GovHub-br/gov-hub/issues/31) `contrato_despesa_acessoria` | 4 | sim | [#82](https://github.com/GovHub-br/gov-hub/pull/82) | em revisão |
 
@@ -67,5 +67,5 @@ próprios, para não misturar escopo:
 |---|---|---|---|---|---|
 | Issues planejadas | 4 | 4 | 4 | 7 | **19** |
 | Issues implementadas em branch | 4 | 4 | 4 | 7 | **19** |
-| Issues com PR submetido ao upstream | 4 | 4 | 3 | 6 | **17** |
+| Issues com PR submetido ao upstream | 4 | 4 | 3 | 7 | **18** |
 | PRs de issue aceitos | 2 | 0 | 0 | 0 | **2** |

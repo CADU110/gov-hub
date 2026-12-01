@@ -1,115 +1,112 @@
 # Organização da equipe
 
-As decisões abaixo foram tomadas ao longo das quatro sprints. Para cada uma,
-o que decidimos, por quê e onde isso aparece no repositório.
+## Grupos
 
-## 1. Divisão das issues entre os quatro grupos
+13 integrantes em quatro grupos (três trios e um quarteto), 19 issues em
+quatro sprints.
 
-Os 13 integrantes se dividiram em três trios e um quarteto. Nas três primeiras
-sprints, cada grupo recebeu uma issue por sprint. Na quarta, os grupos 1, 2 e 3
-receberam duas issues cada, e o grupo 4 ficou com uma.
+| Grupo | Membros | Issues |
+|---|---|---|
+| 1 | FelipeFreire-gf, leozinlima, MateuSansete | [#15](https://github.com/GovHub-br/gov-hub/issues/15), [#19](https://github.com/GovHub-br/gov-hub/issues/19), [#25](https://github.com/GovHub-br/gov-hub/issues/25), [#32](https://github.com/GovHub-br/gov-hub/issues/32), [#33](https://github.com/GovHub-br/gov-hub/issues/33) |
+| 2 | jsalless, PedrooCamilo, maaduh | [#16](https://github.com/GovHub-br/gov-hub/issues/16), [#20](https://github.com/GovHub-br/gov-hub/issues/20), [#23](https://github.com/GovHub-br/gov-hub/issues/23), [#28](https://github.com/GovHub-br/gov-hub/issues/28), [#29](https://github.com/GovHub-br/gov-hub/issues/29) |
+| 3 | henriquecarv3, WolffStein, CADU110 | [#18](https://github.com/GovHub-br/gov-hub/issues/18), [#21](https://github.com/GovHub-br/gov-hub/issues/21), [#24](https://github.com/GovHub-br/gov-hub/issues/24), [#27](https://github.com/GovHub-br/gov-hub/issues/27), [#30](https://github.com/GovHub-br/gov-hub/issues/30) |
+| 4 | ArtyMend07, johnaopedro, gabrielfreitass1, frmiza | [#17](https://github.com/GovHub-br/gov-hub/issues/17), [#22](https://github.com/GovHub-br/gov-hub/issues/22), [#26](https://github.com/GovHub-br/gov-hub/issues/26), [#31](https://github.com/GovHub-br/gov-hub/issues/31) |
 
-**Por quê:** o épico ([#15](https://github.com/GovHub-br/gov-hub/issues/15)) já vinha quebrado em uma issue por entidade da
-API, e cada entidade é uma DAG independente, com teste, catálogo e medição
-próprios. Uma entidade por grupo dá a cada grupo uma entrega completa, de
-ponta a ponta, sem dois grupos editando a mesma DAG.
+Toda issue foi do grupo inteiro; nenhuma foi individual. O fork da equipe é
+o de CADU110 ([CADU110/gov-hub](https://github.com/CADU110/gov-hub)).
 
-## 2. Uma issue de fundação antes de todas as outras
+## Métricas
 
-**Decisão:** na sprint 1, o grupo 1 ficou com a [#15](https://github.com/GovHub-br/gov-hub/issues/15) (fundação) com prazo até o
-dia 20, antes das demais.
+Levantadas no GitHub em 01/12/2026, nas branches de trabalho e nos PRs.
 
-**Por quê:** todas as DAGs precisam das mesmas respostas: com que
-concorrência chamar a API, em que horário rodar, quantos contratos
-detalhar. O grupo 1 fez o teste de carga e registrou essas decisões nas
-[notas da ingestão](https://github.com/GovHub-br/gov-hub/blob/main/docs/notas/contratos-gov-ingestao.md), e as outras issues
-as consomem como dado de entrada, em vez de cada grupo decidir de novo.
+### Commits por membro
 
-## 3. Sequenciar os grupos pela dependência entre as DAGs
+Dos **72 commits** das entregas, **41 (57%)** registram coautoria de colegas
+(`Co-authored-by`). Cada pessoa ganha uma participação por commit em que
+aparece como autora ou coautora.
 
-**Decisão:** na sprint 1, o grupo 3 ([#18](https://github.com/GovHub-br/gov-hub/issues/18), contratos ativos) só começou quando o
-grupo 2 terminou a [#16](https://github.com/GovHub-br/gov-hub/issues/16) (unidades gestoras), com entrega combinada para o dia
-24. O trabalho do grupo 3 foi integrado na branch do grupo 2 por um PR interno
-do fork ([fork #1](https://github.com/CADU110/gov-hub/pull/1)).
+| Membro | Grupo | Como autor | Sem coautor | Com coautor | Como coautor | Participações |
+|---|---|---|---|---|---|---|
+| FelipeFreire-gf | 1 | 2 | 0 | 2 | 22 | **24** |
+| leozinlima | 1 | 12 | 0 | 12 | 12 | **24** |
+| MateuSansete | 1 | 11 | 1 | 10 | 14 | **25** |
+| jsalless | 2 | 3 | 1 | 2 | 4 | **7** |
+| PedrooCamilo | 2 | 3 | 0 | 3 | 3 | **6** |
+| maaduh | 2 | 2 | 1 | 1 | 5 | **7** |
+| henriquecarv3 | 3 | 8 | 8 | 0 | 0 | **8** |
+| WolffStein | 3 | 11 | 11 | 0 | 0 | **11** |
+| CADU110 | 3 | 7 | 7 | 0 | 0 | **7** |
+| ArtyMend07 | 4 | 5 | 0 | 5 | 6 | **11** |
+| johnaopedro | 4 | 8 | 2 | 6 | 5 | **13** |
+| gabrielfreitass1 | 4 | 0 | 0 | 0 | 9 | **9** |
+| frmiza | 4 | 0 | 0 | 0 | 11 | **11** |
+| **Total** | | **72** | **31** | **41** | **91** | **163** |
 
-**Por quê:** a DAG de contratos varre UG por UG, e a lista de UGs sai da raw
-de `unidade_contratante`. Sem ela, a [#18](https://github.com/GovHub-br/gov-hub/issues/18) não tem como rodar nem ser testada.
+!!! tip "Como ler"
+    - O grupo 3 dividiu o trabalho entre commits: no [fork #1](https://github.com/CADU110/gov-hub/pull/1/commits),
+      WolffStein fez o teste, CADU110 a DAG e henriquecarv3 o alerta.
+    - gabrielfreitass1 e frmiza contribuíram como coautores (9 e 11 commits).
 
-## 4. Trabalhar no fork, abrir PR no upstream
+??? note "Duplas mais frequentes"
+    Commits em que uma pessoa da dupla foi autora e a outra, coautora.
 
-**Decisão:** o trabalho acontece no fork
-[CADU110/gov-hub](https://github.com/CADU110/gov-hub), e cada issue vira um
-PR contra [GovHub-br/gov-hub](https://github.com/GovHub-br/gov-hub).
+    | Dupla | Commits |
+    |---|---|
+    | MateuSansete + leozinlima | 22 |
+    | FelipeFreire-gf + leozinlima | 14 |
+    | FelipeFreire-gf + MateuSansete | 12 |
+    | ArtyMend07 + johnaopedro | 11 |
+    | frmiza + johnaopedro | 6 |
+    | ArtyMend07 + frmiza | 5 |
+    | gabrielfreitass1 + johnaopedro | 5 |
+    | PedrooCamilo + jsalless | 5 |
+    | ArtyMend07 + gabrielfreitass1 | 4 |
+    | PedrooCamilo + maaduh | 4 |
+    | jsalless + maaduh | 3 |
 
-**Por quê:** o repositório da organização é compartilhado com outros times e
-tem revisão por domínio (CODEOWNERS e labels `team:*`). O fork dá à equipe um
-lugar para integrar o trabalho entre grupos, como no [fork #1](https://github.com/CADU110/gov-hub/pull/1), sem depender da
-revisão do upstream a cada passo.
+### PRs por membro
 
-## 5. Pareamento registrado nos commits
+**23 PRs**: 21 no repositório da organização e 2 de entrega no fork. Cada PR
+conta para quem o abriu, mas carrega o trabalho do grupo.
 
-A equipe usou `Co-authored-by` para registrar quem colaborou no mesmo commit.
-A tabela de [Equipe e métricas](equipe.md) conta as coautorias declaradas.
-Também houve colaboração distribuída entre commits, como nos testes, na
-implementação e na validação de contratos ativos pelo grupo 3.
+| Membro | Submetidos | Integrados | PRs |
+|---|---|---|---|
+| FelipeFreire-gf | 2 | 1 | [#38](https://github.com/GovHub-br/gov-hub/pull/38) (integrado), [#49](https://github.com/GovHub-br/gov-hub/pull/49) (aprovado) |
+| leozinlima | 6 | 1 | [#50](https://github.com/GovHub-br/gov-hub/pull/50), [#51](https://github.com/GovHub-br/gov-hub/pull/51), [#60](https://github.com/GovHub-br/gov-hub/pull/60), [#61](https://github.com/GovHub-br/gov-hub/pull/61) (integrado), [#62](https://github.com/GovHub-br/gov-hub/pull/62), [fork #2](https://github.com/CADU110/gov-hub/pull/2) |
+| MateuSansete | 2 | 0 | [#78](https://github.com/GovHub-br/gov-hub/pull/78), [#79](https://github.com/GovHub-br/gov-hub/pull/79) |
+| jsalless | 3 | 0 | [#40](https://github.com/GovHub-br/gov-hub/pull/40), [#58](https://github.com/GovHub-br/gov-hub/pull/58), [#80](https://github.com/GovHub-br/gov-hub/pull/80) |
+| PedrooCamilo | 1 | 0 | [#83](https://github.com/GovHub-br/gov-hub/pull/83) |
+| henriquecarv3 | 1 | 1 | [#35](https://github.com/GovHub-br/gov-hub/pull/35) (integrado) |
+| WolffStein | 3 | 0 | [#55](https://github.com/GovHub-br/gov-hub/pull/55), [#84](https://github.com/GovHub-br/gov-hub/pull/84), [#85](https://github.com/GovHub-br/gov-hub/pull/85) |
+| ArtyMend07 | 4 | 1 | [#39](https://github.com/GovHub-br/gov-hub/pull/39) (integrado), [#52](https://github.com/GovHub-br/gov-hub/pull/52), [#57](https://github.com/GovHub-br/gov-hub/pull/57), [#82](https://github.com/GovHub-br/gov-hub/pull/82) |
+| gabrielfreitass1 | 1 | 0 | [fork #3](https://github.com/CADU110/gov-hub/pull/3) (fechado) |
+| maaduh, CADU110, johnaopedro, frmiza | 0 | 0 | — |
+| **Total** | **23** | **4** | |
 
-## 6. Branches empilhadas e ordem de merge combinada
+O [fork #1](https://github.com/CADU110/gov-hub/pull/1), só de integração
+interna, fica fora da contagem.
 
-**Decisão:** as branches dos sub-recursos saem uma da outra, não da `main`, e
-os PRs entram numa ordem combinada:
-[#40](https://github.com/GovHub-br/gov-hub/pull/40) → [#49](https://github.com/GovHub-br/gov-hub/pull/49) → [#62](https://github.com/GovHub-br/gov-hub/pull/62) → [#51](https://github.com/GovHub-br/gov-hub/pull/51) → [#60](https://github.com/GovHub-br/gov-hub/pull/60), e em paralelo [#52](https://github.com/GovHub-br/gov-hub/pull/52) → [#57](https://github.com/GovHub-br/gov-hub/pull/57). Para os
-sub-recursos do grupo 3: inativo ([#19](https://github.com/GovHub-br/gov-hub/issues/19)), empenho ([#22](https://github.com/GovHub-br/gov-hub/issues/22)), item ([#21](https://github.com/GovHub-br/gov-hub/issues/21)), cronograma
-([#24](https://github.com/GovHub-br/gov-hub/issues/24)), arquivos ([#27](https://github.com/GovHub-br/gov-hub/issues/27)).
+```mermaid
+pie showData
+    title Situação dos 23 PRs em 01/12/2026
+    "Integrados" : 4
+    "Aprovado, aguardando merge" : 1
+    "Com alterações solicitadas" : 1
+    "Demais abertos" : 16
+    "Fechado sem merge" : 1
+```
 
-**Por quê:** os sub-recursos reutilizam o que a DAG anterior criou (o helper
-de escopo nasceu com empenhos, a validação de `contrato_id` com itens).
-Esperar cada merge para começar a issue seguinte teria parado a equipe. O
-custo é que um PR aberto cedo mostra o diff das issues de baixo; por isso o
-grupo 3 segurou os PRs de cronograma e arquivos até o anterior entrar (o de
-terceirizados foi aberto em 01/12, no [#84](https://github.com/GovHub-br/gov-hub/pull/84)). A ordem foi combinada com o revisor no
-[#49](https://github.com/GovHub-br/gov-hub/pull/49) e registrada nas notas da
-branch de arquivos.
+## Decisões
 
-## 7. Revisão cruzada entre grupos
-
-**Decisão:** membros de um grupo revisam os PRs dos outros antes da revisão do
-upstream, conferindo conflitos com a `main` e propondo a resolução.
-
-**Exemplo:** em 24/11, MateuSansete (grupo 1) verificou os PRs [#52](https://github.com/GovHub-br/gov-hub/pull/52), [#55](https://github.com/GovHub-br/gov-hub/pull/55) e [#57](https://github.com/GovHub-br/gov-hub/pull/57)
-contra a `main` atual, listou cada conflito e a forma de resolver; os autores
-resolveram, e a conferência foi refeita em 26/11. leozinlima (grupo 1)
-simulou os merges e publicou a ordem sem conflito no [#49](https://github.com/GovHub-br/gov-hub/pull/49) e no [#52](https://github.com/GovHub-br/gov-hub/pull/52).
-
-## 8. Correções do framework em PR próprio
-
-**Decisão:** quando a ingestão esbarra num defeito do framework, a correção
-vai num PR separado, não dentro do PR da issue
-([#35](https://github.com/GovHub-br/gov-hub/pull/35),
-[#50](https://github.com/GovHub-br/gov-hub/pull/50),
-[#51](https://github.com/GovHub-br/gov-hub/pull/51),
-[#61](https://github.com/GovHub-br/gov-hub/pull/61)).
-
-**Por quê:** `airflow/plugins/` e o compose têm outro dono no CODEOWNERS e
-merecem revisão própria; e trazer os mesmos commits para dentro do PR da
-issue os duplicaria em dois PRs.
-
-## 9. Decisão operacional em nota, decisão de arquitetura em ADR
-
-**Decisão:** o que é "como operar" a ingestão (concorrência, horários,
-escopo, chave de cada entidade, particularidades do payload) fica em
-[`docs/notas/contratos-gov-ingestao.md`](https://github.com/GovHub-br/gov-hub/blob/main/docs/notas/contratos-gov-ingestao.md),
-com a medição que sustenta cada escolha. ADR só para arquitetura.
-
-**Por quê:** as decisões operacionais mudam com a medição seguinte; o ADR
-aceito não é editado retroativamente. A nota pode ser atualizada a cada
-issue, e cada sub-recurso acrescentou a sua seção.
-
-## 10. Medir antes de decidir, e dizer quando não mediu
-
-**Decisão:** cada DAG de sub-recurso vem com uma medição contra a API
-(contagem de linhas, `id` distintos, reexecução sem duplicar). Quando não deu
-para medir, a decisão é marcada como hipótese.
-
-A medição de empenhos mudou a chave primária de `id` para `(contrato_id, id)`.
-Em 01/12, a amostra de terceirizados trouxe 1.430 registros com IDs distintos.
-O grupo confirmou a chave `id` e habilitou a DAG no [PR #84](https://github.com/GovHub-br/gov-hub/pull/84).
+| # | Decisão | Por quê |
+|---|---|---|
+| 1 | Uma entidade da API por grupo a cada sprint | Cada entidade é uma DAG independente: entrega de ponta a ponta, sem dois grupos na mesma DAG. |
+| 2 | Fundação ([#15](https://github.com/GovHub-br/gov-hub/issues/15)) antes das outras | O teste de carga fixou concorrência, horários e escopo para todas as DAGs ([notas da ingestão](https://github.com/GovHub-br/gov-hub/blob/main/docs/notas/contratos-gov-ingestao.md)). |
+| 3 | Grupos sequenciados pela dependência | A [#18](https://github.com/GovHub-br/gov-hub/issues/18) precisa das UGs da [#16](https://github.com/GovHub-br/gov-hub/issues/16); foi integrada pelo [fork #1](https://github.com/CADU110/gov-hub/pull/1). |
+| 4 | Trabalho no fork, PR no upstream | Integrar entre grupos sem esperar a revisão do upstream a cada passo. |
+| 5 | Pareamento registrado com `Co-authored-by` | Mostra no histórico quem colaborou em cada commit. |
+| 6 | Branches empilhadas e ordem de merge combinada | Cada sub-recurso reaproveita a DAG anterior. Ordem: [#40](https://github.com/GovHub-br/gov-hub/pull/40) → [#49](https://github.com/GovHub-br/gov-hub/pull/49) → [#62](https://github.com/GovHub-br/gov-hub/pull/62) → [#51](https://github.com/GovHub-br/gov-hub/pull/51) → [#60](https://github.com/GovHub-br/gov-hub/pull/60), e [#52](https://github.com/GovHub-br/gov-hub/pull/52) → [#57](https://github.com/GovHub-br/gov-hub/pull/57). |
+| 7 | Revisão cruzada entre grupos | Conflitos com a `main` apontados e resolvidos antes da revisão do upstream (24 e 26/11). |
+| 8 | Correção do framework em PR próprio | Tem outro dono no CODEOWNERS ([#35](https://github.com/GovHub-br/gov-hub/pull/35), [#50](https://github.com/GovHub-br/gov-hub/pull/50), [#51](https://github.com/GovHub-br/gov-hub/pull/51), [#61](https://github.com/GovHub-br/gov-hub/pull/61)). |
+| 9 | Operação em nota, arquitetura em ADR | Decisão operacional muda a cada medição; ADR aceito não se edita. |
+| 10 | Medir antes de decidir | Empenhos mudou a chave para `(contrato_id, id)`; terceirizados ([#84](https://github.com/GovHub-br/gov-hub/pull/84)) só foi habilitado depois que a medição confirmou a chave. |

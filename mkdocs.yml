@@ -77,10 +77,8 @@ nav:
       - Sprint 2: apresentacao/sprints/sprint-2.md
       - Sprint 3: apresentacao/sprints/sprint-3.md
       - Sprint 4: apresentacao/sprints/sprint-4.md
-  - Equipe e métricas: apresentacao/equipe.md
   - Organização da equipe: apresentacao/organizacao.md
   - Dificuldades: apresentacao/dificuldades.md
-  - Metodologia dos números: apresentacao/metodologia.md
 
 exclude_docs: |
   adr/

@@ -27,9 +27,9 @@ são abertos contra o repositório da organização,
 | Sprints | 4 |
 | Equipe | 13 integrantes em quatro grupos |
 | Issues planejadas para a equipe | 19 ([#15](https://github.com/GovHub-br/gov-hub/issues/15) a [#33](https://github.com/GovHub-br/gov-hub/issues/33)) |
-| Issues com trabalho em branch | 19 de 19 (17 com PR submetido ao repositório da organização, 2 aguardando PR próprio) |
+| Issues com trabalho em branch | 19 de 19 (18 com PR submetido ao repositório da organização, 1 aguardando PR próprio) |
 | Issues fechadas no GitHub | 1 ([#17](https://github.com/GovHub-br/gov-hub/issues/17)) |
-| PRs submetidos | 22 (20 no upstream, 2 internos ao fork) |
+| PRs submetidos | 23 (21 no upstream, 2 internos ao fork) |
 | PRs aceitos (merge) | 4 (no upstream) |
 | PRs aprovados aguardando merge | 1 ([#49](https://github.com/GovHub-br/gov-hub/pull/49)) |
 | Commits da equipe nas entregas técnicas | 72 |
@@ -37,7 +37,7 @@ são abertos contra o repositório da organização,
 | DAGs de ingestão novas | 18 entidades do `contratos_gov` |
 
 !!! info "Números de 01/12/2026"
-    Os dados vêm das branches de trabalho e dos PRs no GitHub. O recorte está em [Metodologia dos números](apresentacao/metodologia.md).
+    Os dados vêm das branches de trabalho e dos PRs no GitHub.
 
 ## Por onde começar
 
@@ -45,9 +45,7 @@ são abertos contra o repositório da organização,
   Contratos.gov.br e o que a equipe construiu.
 - [Sprints](apresentacao/sprints/index.md): cada sprint, com as issues
   planejadas, executadas ou não, e os PRs submetidos e aceitos.
-- [Equipe e métricas](apresentacao/equipe.md): commits e issues por membro,
-  individuais e em par, e PRs submetidos e aceitos.
-- [Organização da equipe](apresentacao/organizacao.md): as decisões de como
-  nos organizamos.
+- [Organização da equipe](apresentacao/organizacao.md): os grupos, as
+  métricas por membro (commits e PRs) e as decisões de como nos organizamos.
 - [Dificuldades](apresentacao/dificuldades.md): o que travou o projeto e como
   lidamos com isso.

@@ -27,7 +27,7 @@ Em 01/12, a API voltou a responder. O grupo conferiu os anexos contra a raw
 e registrou uma falha na gravação de um campo nulo no Postgres.
 A amostra de terceirizados confirmou os 19 campos previstos e a unicidade de
 `id`, o que permitiu habilitar a DAG no PR.
-[Medição de arquivos](https://github.com/CADU110/gov-hub/blob/944cba1878f9eb6035d1fe27b9ae656ea9af522a/docs/notas/contratos-gov-ingestao.md) · [PR de terceirizados](https://github.com/GovHub-br/gov-hub/pull/84)
+[Medição de arquivos](https://github.com/CADU110/gov-hub/blob/944cba1878f9eb6035d1fe27b9ae656ea9af522a/docs/notas/contratos-gov-ingestao.md) · [PR de arquivos](https://github.com/GovHub-br/gov-hub/pull/85) · [PR de terceirizados](https://github.com/GovHub-br/gov-hub/pull/84)
 
 ## Dados da fonte diferentes do que o catálogo previa
 
@@ -63,9 +63,10 @@ revisor.
 
 A cadeia de DAGs tem dependência real: contratos dependem de UGs,
 sub-recursos dependem de contratos. Na sprint 1, o grupo 3 precisou esperar o
-grupo 2. Depois, as branches dos sub-recursos foram empilhadas, e o PR de
-arquivos aberto contra a `main` mostraria 25 arquivos e cerca de 3.700
-linhas, das quais só quatro eram da issue.
+grupo 2. Depois, as branches dos sub-recursos foram empilhadas: o PR de
+arquivos ([#85](https://github.com/GovHub-br/gov-hub/pull/85)), aberto contra
+a `main`, mostra 25 arquivos e cerca de 3.800 linhas, das quais só quatro
+eram da issue.
 
 O quadro abaixo mapeia a dependência entre as issues:
 
