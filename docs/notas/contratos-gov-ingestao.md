@@ -283,7 +283,7 @@ execução (o `dt_ingest` é atualizado pelo upsert). O `object_storage` (um
 Parquet por contrato e por run, com a `observacao` inteira) é coberto por
 `test_cada_contrato_tem_arquivo_proprio_no_object_storage`.
 
-### Arquivos: `id` sozinho, só metadados, medição contra a API pendente
+### Arquivos: `id` sozinho, só metadados
 
 `GET /api/contrato/{contrato_id}/arquivos` é atendido por
 `ContratoController::arquivosPorContratoId`, que lista a tabela
@@ -300,56 +300,83 @@ Daí as decisões da `contrato_arquivo_ingest_dag`:
   há tabela de vínculo que repita o mesmo `id` em vários contratos;
 - o payload já traz `contrato_id`; a DAG compara com o da URL em toda linha e
   falha antes da escrita se divergirem, como no item e no cronograma;
-- contrato sem anexo (`200 []`) é comum na amostra da issue (0 a 11 por
-  contrato): conta como contrato vazio e não interrompe o bloco;
+- contrato sem anexo (`200 []`) é a regra (62 dos 80 contratos da UG 201057,
+  na medição abaixo): conta como contrato vazio e não interrompe o bloco;
 - só a listagem é chamada: `path_arquivo` e `link_sei` seguem como texto, e o
   binário não é baixado (issue #27).
 
-Particularidades do código que a Silver precisa tratar:
+Particularidades que a Silver precisa tratar (código lido em 2026-11-25,
+conferido contra o dado em 2026-12-01):
 
 - `origem` é calculado a partir de `$this->arquivo`, atributo que o modelo não
   tem (o campo é `arquivos`). A comparação com `'0'` nunca é verdadeira, e o
-  campo deve vir sempre `"SEI"`, mesmo para arquivo enviado pelo sistema. Não
-  use `origem`; `link_sei` preenchido é o indicador confiável;
+  campo vem sempre `"SEI"`, mesmo para arquivo enviado pelo sistema: foram 63
+  de 63 linhas na medição. Não use `origem`;
+- `link_sei` veio vazio em **todas** as 63 linhas, inclusive nas de `tipo`
+  `Contrato` e `Termo Aditivo`. Pelo código ele seria o indicador confiável de
+  documento vindo do SEI, mas na amostra não distingue nada. Não dá para
+  concluir daí que o campo é sempre nulo: a amostra cobre só duas UGs;
 - `path_arquivo` é `APP_URL + '/storage/' + arquivos`, e `arquivos` tem cast
-  para array no modelo. Se a coluna guardar uma lista, a concatenação produz
-  um caminho inválido (ou erro na resposta). Confirmar contra o dado;
+  para array no modelo, o que levantava a suspeita de caminho inválido se a
+  coluna guardasse uma lista. Não aconteceu: nos 29 anexos dos contratos
+  167433, 167445 e 2289, todo `path_arquivo` começa com
+  `https://contratos.comprasnet.gov.br/storage/`, termina em `.pdf` e não tem
+  `[` nem aspas. Veio preenchido em 63 de 63 linhas;
 - o modelo usa `SoftDeletes`: anexo excluído some da API, mas continua na raw do
   backend `warehouse`, porque o upsert não apaga. A Silver não consegue
   distinguir anexo excluído de anexo antigo só pela raw.
 
-**Pendente**: a medição contra a API (contagem, `id` distintos, amostra e
-reexecução no backend `warehouse`). Em 2026-11-25, `contratos.comprasnet.gov.br`
-recusou toda conexão a partir da rede de desenvolvimento (`Connection reset by
-peer` logo após o TLS, inclusive em `/`). No compose, a seleção já foi
-conferida: com o escopo local `["17000"]`, `get_contract_blocks` leu 870
-contratos das raws de ativos e inativos e o `INGEST_MAX_CONTRATOS=50` os
-reduziu a 50, em 2 blocos — os mesmos contratos das medições de item e
-cronograma.
+Medição de **2026-12-01** contra `GET /api/contrato/{contrato_id}/arquivos`,
+com `scripts/contratos_gov/medir_subrecurso.py`:
 
-A medição ficou reproduzível, para ser refeita assim que a API aceitar conexão:
+| Amostra | Contratos | Com anexo | Linhas | `id` distintos | `id` em mais de um contrato | Maior | Falhas |
+|---|---|---|---|---|---|---|---|
+| 167433, 167445, 2289 | 3 | 2 | 29 | 29 | 0 | 18 (contrato 167445) | 0 |
+| UG 201057 (órgão 46000), 80 contratos ativos | 80 | 18 | 34 | 34 | 0 | 11 (contrato 2289) | 0 |
 
-- `uv run python -m scripts.contratos_gov.medir_subrecurso arquivos --contratos
-  <ids> --distribuicao origem,tipo --preenchido link_sei,path_arquivo` imprime a
-  tabela no formato das seções de item e cronograma, a distribuição de `origem`
-  (confirma ou não que vem sempre `"SEI"`) e quantas linhas têm `link_sei`. O
-  script serve para qualquer sub-recurso por contrato e não imprime valores do
-  payload além dos campos pedidos em `--distribuicao`;
-- `make test-integration` roda `tests/integration/test_contrato_arquivo_flow.py`:
-  reexecução sem duplicar no `warehouse` (upsert por `id`, `dt_ingest`
-  atualizado), estrutura de nove campos planos, `id` único entre contratos e raw
-  igual à API na mesma data. A parte da API faz skip quando a conexão falha; os
-  contratos vêm de `CONTRATOS_GOV_AMOSTRA`.
+Nenhuma linha sem `id`, e o `contrato_id` do payload bateu com o da URL em todas,
+o que confirma a chave primária só `id` e a checagem da DAG. Os nove campos
+vieram planos, como o código indicava. `tipo` tem dez valores na amostra
+(`Termo Aditivo`, `Outros Arquivos`, `Outras Publicações`, `Publicações DOU`,
+`Termo Apostilamento`, `Garantia`, `Termo Referência`, `Contrato`,
+`Planilha Custo`, `Termo Rescisão`).
 
-Tentada de novo em **2026-11-26**, de outra rede: mesmo resultado, agora com o
-ponto da falha isolado. O `curl` fecha o handshake (`SSL/TLS handshake
-complete`), envia a requisição inteira (`Request completely sent off`) e só
-então recebe `Connection was reset`, sem um byte de resposta; `/` e
-`/docs/api-docs.json` se comportam igual, e o navegador também não carrega.
-Logo não é DNS (o host resolve em 161.148.117.75), nem porta fechada, nem TLS:
-o reset vem depois do pedido, do outro lado. Duas redes diferentes, três dias
-de intervalo, o mesmo sintoma — a medição não espera ajuste local nenhum, só
-a API voltar a responder.
+No mesmo dia, `tests/integration/test_contrato_arquivo_flow.py` contra o
+Postgres do compose e a API (`CONTRATOS_GOV_AMOSTRA` padrão: 167433, 167445,
+2289): 5 passaram e 1 falhou. Passaram a reexecução sem duplicar no
+`warehouse` (upsert por `id`, `dt_ingest` atualizado) e os quatro testes contra
+a API: 200 em lista sem token, estrutura de nove campos planos, `id` único
+entre contratos e raw igual à API na mesma data. Falhou
+`test_colunas_chegam_como_vieram_da_fonte`, pelo `'NaN'` em `link_sei` descrito
+em "Tipos no `cliente_postgres`", mais abaixo. O `make test-integration` não
+chegou a rodar inteiro porque o pull da imagem do MinIO no quay.io respondeu
+`401 UNAUTHORIZED`; o arquivo de teste foi rodado direto, já que só usa
+Postgres e a API.
+
+No compose, a seleção já tinha sido conferida antes: com o escopo local
+`["17000"]`, `get_contract_blocks` leu 870 contratos das raws de ativos e
+inativos e o `INGEST_MAX_CONTRATOS=50` os reduziu a 50, em 2 blocos — os mesmos
+contratos das medições de item e cronograma.
+
+Para refazer:
+
+- `uv run python -m scripts.contratos_gov.medir_subrecurso arquivos --ug 201057
+  --max 80 --distribuicao origem,tipo --preenchido link_sei,path_arquivo`
+  imprime a tabela acima, a distribuição de `origem` e `tipo` e quantas linhas
+  têm `link_sei` e `path_arquivo`. O script serve para qualquer sub-recurso por
+  contrato e não imprime valores do payload além dos campos pedidos em
+  `--distribuicao`;
+- `make test-integration` roda o teste de integração. A parte da API faz skip
+  quando a conexão falha; os contratos vêm de `CONTRATOS_GOV_AMOSTRA`.
+
+A API ficou fora do ar antes dessa medição. Em **2026-11-25** e
+**2026-11-26**, de duas redes diferentes, `contratos.comprasnet.gov.br` fechava
+o handshake TLS, recebia a requisição inteira e respondia com `Connection was
+reset`, sem um byte de resposta, inclusive em `/` e `/docs/api-docs.json`. Não
+era DNS, porta nem TLS: o reset vinha do outro lado. Em 2026-12-01 a API
+respondeu normalmente (200 em cerca de 1 s, nenhuma falha em 86 consultas), sem
+nenhuma mudança do nosso lado. Não se sabe se foi instabilidade ou bloqueio
+retirado; se o sintoma voltar, não há ajuste local a fazer.
 
 ### Sobre o código do MGI: 46000, não 48000
 
@@ -373,7 +400,8 @@ ADR-0019/0020). Fica o dado para quem for fechar a pendência.
 - **Estrutura das entidades da Fase 4.** `contrato_terceirizado`,
   `contrato_despesa_acessoria`, `contrato_ocorrencia` e
   `contrato_domicilio_bancario` vieram vazias em toda a amostra: a chave primária
-  declarada no catálogo para elas é hipótese, a confirmar ao implementar a DAG.- **Ordem de entrada dos PRs do épico.** As branches dos sub-recursos saem uma
+  declarada no catálogo para elas é hipótese, a confirmar ao implementar a DAG.
+- **Ordem de entrada dos PRs do épico.** As branches dos sub-recursos saem uma
   da outra, e não da `main`: a de arquivos carrega empenho, item e cronograma
   no histórico. Abrir o PR de arquivos contra a `main` agora mostraria ao
   revisor 25 arquivos e ~3.700 linhas inseridas, das quais só quatro são da
