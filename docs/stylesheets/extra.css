@@ -1,12 +1,16 @@
 /* =====================================================
-   IDENTIDADE VISUAL GOV HUB
-   Fonte: https://gov-hub.io/global-assets/govhub-idv.css
-   Paleta oficial:
-     Roxo (assinatura)   #613EFF  (navbar, destaques)
-     Navy                #0A005A  (títulos, rodapé, heros)
-     Claro               #F2F1F6  (fundos suaves)
-     Rosa                #BE006E  (só em detalhe)
-     Roxo 600 / 700      #5235D9 / #3F28A6 (hover / links)
+   IDENTIDADE VISUAL
+   Tipografia e estrutura vêm de https://gov-hub.io/global-assets/govhub-idv.css.
+   A paleta troca o roxo-índigo saturado da identidade (#613EFF sobre
+   #0A005A) por azuis menos saturados, que cansam menos a leitura longa e
+   mantêm contraste AA ou melhor nos dois modos:
+     Azul (assinatura)   #1F4FD8  (navbar, destaques; branco por cima 6,6:1)
+     Navy                #0B1F4D  (títulos, cabeçalho de tabela, rodapé)
+     Claro               #F3F6FB  (fundos suaves)
+     Rosa                #BE006E  (só em avisos)
+     Azul 600 / 700      #1A44BD / #163A9E (hover / links; 700 sobre branco 9,8:1)
+   Modo escuro: fundos azul-ardósia (#0C1329 / #111A33), texto #D7DFF0,
+   destaque #8DB4FF (8,3:1 sobre o conteúdo).
    Tipografia: Reddit Sans em tudo; Roboto Mono no código.
    ===================================================== */
 
@@ -16,17 +20,17 @@
 :root {
     --heading-color: var(--navy);
     --black: #202020;
-    --navy: #0A005A;
-    --purple: #613EFF;
-    --purple-600: #5235D9;
-    --purple-700: #3F28A6;
+    --navy: #0B1F4D;
+    --blue: #1F4FD8;
+    --blue-600: #1A44BD;
+    --blue-700: #163A9E;
     --rose: #BE006E;
     --text-body: #2D3748;
-    --text-on-navy: #D9D4FF;
-    --vanilla: #F2F1F6;
-    --complement: var(--purple-700);
-    --accent: var(--purple);
-    --light-cream: #F2F1F6;
+    --text-on-navy: #DCE5FA;
+    --vanilla: #F3F6FB;
+    --complement: var(--blue-700);
+    --accent: var(--blue);
+    --light-cream: #F3F6FB;
     --nativo-font-heading: 'Reddit Sans', 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --nativo-font-body: 'Reddit Sans', 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --md-text-font: 'Reddit Sans';
@@ -48,17 +52,17 @@ body,
    MODO CLARO
    ===================================================== */
 [data-md-color-scheme="default"] {
-    --md-primary-fg-color: var(--purple);
-    --md-primary-fg-color--light: var(--purple-600);
-    --md-primary-fg-color--dark: var(--purple-700);
+    --md-primary-fg-color: var(--blue);
+    --md-primary-fg-color--light: var(--blue-600);
+    --md-primary-fg-color--dark: var(--blue-700);
     --md-primary-bg-color: #ffffff;
-    --md-accent-fg-color: var(--purple-600);
-    --md-accent-fg-color--transparent: rgba(97, 62, 255, 0.12);
+    --md-accent-fg-color: var(--blue-600);
+    --md-accent-fg-color--transparent: rgba(31, 79, 216, 0.12);
     --md-default-fg-color: var(--black);
     --md-typeset-color: var(--text-body);
-    --md-typeset-a-color: var(--purple-700);
+    --md-typeset-a-color: var(--blue-700);
     --md-default-bg-color: var(--light-cream);
-    --md-code-bg-color: #F2F1F6;
+    --md-code-bg-color: #F3F6FB;
     --md-code-fg-color: var(--navy);
 }
 
@@ -78,40 +82,142 @@ body,
    MODO ESCURO
    ===================================================== */
 [data-md-color-scheme="slate"] {
-    /* #613EFF não tem contraste de texto sobre navy: no escuro o destaque
-       usa um tom claro do mesmo roxo */
-    --accent: #A996FF;
-    --complement: #A996FF;
-    --heading-color: var(--text-on-navy);
-    --md-primary-fg-color: var(--purple);
-    --md-primary-fg-color--light: var(--purple-600);
-    --md-primary-fg-color--dark: var(--purple-700);
+    /* #1F4FD8 não tem contraste de texto sobre fundo escuro: no escuro o
+       destaque usa um tom claro do mesmo azul. O complemento é um azul mais
+       apagado, para bordas e marcadores não competirem com os links. */
+    --accent: #8DB4FF;
+    --complement: #5B7FD6;
+    --heading-color: #F1F5FF;
+    --surface: #111A33;
+    --surface-raised: #17223F;
+    --border-soft: rgba(141, 180, 255, 0.16);
+    --border-strong: rgba(141, 180, 255, 0.3);
+    --md-primary-fg-color: #1B3F9E;
+    --md-primary-fg-color--light: var(--blue-600);
+    --md-primary-fg-color--dark: var(--blue-700);
     --md-primary-bg-color: #ffffff;
-    --md-accent-fg-color: #A996FF;
-    --md-accent-fg-color--transparent: rgba(169, 150, 255, 0.15);
-    --md-typeset-color: #D9D4FF;
-    --md-typeset-a-color: #A996FF;
-    --md-default-bg-color: #07003F;
-    --md-default-fg-color: #ECEAF7;
-    --md-code-bg-color: #160B6E;
-    --md-code-fg-color: #ECEAF7;
+    --md-accent-fg-color: #8DB4FF;
+    --md-accent-fg-color--transparent: rgba(141, 180, 255, 0.14);
+    --md-typeset-color: #D7DFF0;
+    --md-typeset-a-color: #8DB4FF;
+    --md-default-bg-color: #0C1329;
+    --md-default-fg-color: #D7DFF0;
+    --md-default-fg-color--light: #A9B5D3;
+    --md-default-fg-color--lighter: rgba(169, 181, 211, 0.45);
+    --md-default-fg-color--lightest: rgba(169, 181, 211, 0.16);
+    --md-code-bg-color: #1A2648;
+    --md-code-fg-color: #E3EAFB;
+    --md-footer-bg-color: #0A1022;
+    --md-footer-bg-color--dark: #070C1A;
 }
 
 [data-md-color-scheme="slate"] .md-top {
-    background-color: var(--purple) !important;
+    background-color: #1B3F9E !important;
     color: #ffffff !important;
 }
 
 [data-md-color-scheme="slate"] .md-main {
-    background-color: #07003F;
+    background-color: #0C1329;
 }
 
 [data-md-color-scheme="slate"] .md-content {
-    background-color: #0A005A;
+    background-color: var(--surface);
 }
 
 [data-md-color-scheme="slate"] .md-sidebar {
-    background-color: #07003F;
+    background-color: #0C1329;
+}
+
+/* ── Componentes que no claro usam fundo claro fixo ──
+   No escuro eles ficavam com fundo lilás claro e texto claro por cima, ou
+   com título navy sobre navy (o título dos avisos "info" sumia). */
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) {
+    border-color: var(--border-strong);
+    box-shadow: none;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+    background-color: #1B2A55 !important;
+    color: #F1F5FF !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) td {
+    border-bottom-color: var(--border-soft);
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) tr:hover td {
+    background-color: rgba(141, 180, 255, 0.08) !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .md-typeset details {
+    box-shadow: none;
+    border-color: var(--border-strong);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.info,
+[data-md-color-scheme="slate"] .md-typeset details.info {
+    border-left-color: #5B9BFF !important;
+    background-color: rgba(91, 155, 255, 0.07) !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.info>.admonition-title,
+[data-md-color-scheme="slate"] .md-typeset details.info>summary {
+    background-color: rgba(91, 155, 255, 0.14) !important;
+    color: #CFE0FF !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.warning>.admonition-title,
+[data-md-color-scheme="slate"] .md-typeset details.warning>summary {
+    color: #FF9BD0 !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.success,
+[data-md-color-scheme="slate"] .md-typeset details.success {
+    border-left-color: var(--complement) !important;
+    background-color: rgba(141, 180, 255, 0.05) !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition.success>.admonition-title,
+[data-md-color-scheme="slate"] .md-typeset details.success>summary {
+    background-color: rgba(141, 180, 255, 0.1) !important;
+}
+
+[data-md-color-scheme="slate"] .md-typeset code {
+    background-color: var(--md-code-bg-color);
+    border-color: var(--border-soft);
+    color: var(--md-code-fg-color);
+}
+
+[data-md-color-scheme="slate"] .md-typeset blockquote {
+    background-color: rgba(141, 180, 255, 0.06);
+}
+
+[data-md-color-scheme="slate"] .section-card,
+[data-md-color-scheme="slate"] .shortcut-card,
+[data-md-color-scheme="slate"] .md-typeset .repo-button,
+[data-md-color-scheme="slate"] .md-footer__link {
+    background: var(--surface-raised);
+    border-color: var(--border-strong);
+    box-shadow: none;
+}
+
+[data-md-color-scheme="slate"] .shortcut-card__tag,
+[data-md-color-scheme="slate"] .version-badge {
+    background-color: #1B2A55;
+    color: #F1F5FF !important;
+}
+
+[data-md-color-scheme="slate"] .md-nav--primary>.md-nav__list>.md-nav__item {
+    border-bottom-color: var(--border-soft);
+}
+
+[data-md-color-scheme="slate"] .md-typeset hr {
+    border-color: var(--border-soft);
+}
+
+[data-md-color-scheme="slate"] .md-footer-meta {
+    background-color: var(--md-footer-bg-color--dark) !important;
 }
 
 /* ── Todos os links da sidebar ── */
@@ -130,7 +236,7 @@ body,
 
 .md-nav__link:hover {
     color: var(--accent) !important;
-    background-color: rgba(97, 62, 255, 0.08);
+    background-color: rgba(31, 79, 216, 0.08);
 }
 
 /* Link ativo */
@@ -138,7 +244,7 @@ body,
 .md-nav__link--active {
     font-weight: 600;
     color: var(--accent) !important;
-    background-color: rgba(97, 62, 255, 0.1);
+    background-color: rgba(31, 79, 216, 0.1);
 }
 
 /* ── Seções de nível 1 (ex: "1. Cenário") ── */
@@ -153,7 +259,7 @@ body,
 
 .md-nav--primary>.md-nav__list>.md-nav__item>.md-nav__link:hover {
     color: var(--accent) !important;
-    background-color: rgba(97, 62, 255, 0.08);
+    background-color: rgba(31, 79, 216, 0.08);
 }
 
 /* ── Subtópicos (nível 2) ── */
@@ -167,7 +273,7 @@ body,
 
 .md-nav__item .md-nav .md-nav__link:hover {
     color: var(--accent) !important;
-    background-color: rgba(97, 62, 255, 0.07);
+    background-color: rgba(31, 79, 216, 0.07);
 }
 
 /* Ícone de seta (toggle) */
@@ -178,7 +284,7 @@ body,
 
 /* Separador visual entre seções de nível 1 */
 .md-nav--primary>.md-nav__list>.md-nav__item {
-    border-bottom: 1px solid rgba(63, 40, 166, 0.15);
+    border-bottom: 1px solid rgba(22, 58, 158, 0.15);
     padding-bottom: 0.04rem;
     margin-bottom: 0.04rem;
 }
@@ -210,7 +316,7 @@ body,
    BARRA DE PESQUISA
    ===================================================== */
 .md-search__form {
-    background-color: rgba(242, 241, 246, 0.15) !important;
+    background-color: rgba(243, 246, 251, 0.15) !important;
     border-radius: 8px;
 }
 
@@ -219,7 +325,7 @@ body,
 }
 
 .md-search__input::placeholder {
-    color: rgba(242, 241, 246, 0.6) !important;
+    color: rgba(243, 246, 251, 0.6) !important;
 }
 
 /* =====================================================
@@ -280,8 +386,8 @@ body,
 .md-typeset table:not([class]) {
     border-radius: 10px;
     overflow: hidden;
-    border: 1px solid rgba(63, 40, 166, 0.35);
-    box-shadow: 0 2px 12px rgba(10, 0, 90, 0.07);
+    border: 1px solid rgba(22, 58, 158, 0.35);
+    box-shadow: 0 2px 12px rgba(11, 31, 77, 0.07);
     font-size: 0.72rem;
     width: 100%;
 }
@@ -300,7 +406,7 @@ body,
 
 .md-typeset table:not([class]) td {
     padding: 0.36rem 0.58rem;
-    border-bottom: 1px solid rgba(63, 40, 166, 0.2);
+    border-bottom: 1px solid rgba(22, 58, 158, 0.2);
     vertical-align: top;
 }
 
@@ -309,15 +415,15 @@ body,
 }
 
 .md-typeset table:not([class]) tr:nth-child(even) td {
-    background-color: rgba(217, 212, 255, 0.4);
+    background-color: rgba(220, 229, 250, 0.4);
 }
 
 [data-md-color-scheme="slate"] .md-typeset table:not([class]) tr:nth-child(even) td {
-    background-color: rgba(217, 212, 255, 0.07);
+    background-color: rgba(220, 229, 250, 0.07);
 }
 
 .md-typeset table:not([class]) tr:hover td {
-    background-color: rgba(97, 62, 255, 0.08) !important;
+    background-color: rgba(31, 79, 216, 0.08) !important;
     transition: background-color 0.15s ease;
 }
 
@@ -332,10 +438,10 @@ body,
 }
 
 .section-card {
-    border: 1px solid rgba(63, 40, 166, 0.4);
+    border: 1px solid rgba(22, 58, 158, 0.4);
     border-radius: 12px;
     padding: 0.9rem 1rem 0.9rem 1.2rem;
-    background: linear-gradient(135deg, rgba(217, 212, 255, 0.55) 0%, rgba(242, 241, 246, 0.9) 100%);
+    background: linear-gradient(135deg, rgba(220, 229, 250, 0.55) 0%, rgba(243, 246, 251, 0.9) 100%);
     transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     text-decoration: none !important;
     display: block;
@@ -356,7 +462,7 @@ body,
 
 .section-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(10, 0, 90, 0.13);
+    box-shadow: 0 8px 24px rgba(11, 31, 77, 0.13);
     border-color: var(--accent);
 }
 
@@ -398,10 +504,10 @@ body,
     justify-content: space-between;
     gap: 0.55rem;
     padding: 0.85rem 0.95rem;
-    border: 1px solid rgba(63, 40, 166, 0.34);
+    border: 1px solid rgba(22, 58, 158, 0.34);
     border-radius: 8px;
-    background: rgba(217, 212, 255, 0.32);
-    box-shadow: 0 2px 10px rgba(10, 0, 90, 0.06);
+    background: rgba(220, 229, 250, 0.32);
+    box-shadow: 0 2px 10px rgba(11, 31, 77, 0.06);
     color: var(--heading-color) !important;
     text-decoration: none !important;
     transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
@@ -410,8 +516,8 @@ body,
 .shortcut-card:hover {
     transform: translateY(-3px);
     border-color: var(--accent);
-    background: rgba(97, 62, 255, 0.08);
-    box-shadow: 0 8px 20px rgba(10, 0, 90, 0.12);
+    background: rgba(31, 79, 216, 0.08);
+    box-shadow: 0 8px 20px rgba(11, 31, 77, 0.12);
 }
 
 .shortcut-card__tag {
@@ -463,9 +569,9 @@ body,
     width: fit-content;
     margin: 0.2rem 0 0.55rem;
     padding: 0.32rem 0.7rem;
-    border: 1px solid rgba(63, 40, 166, 0.38);
+    border: 1px solid rgba(22, 58, 158, 0.38);
     border-radius: 8px;
-    background: rgba(217, 212, 255, 0.34);
+    background: rgba(220, 229, 250, 0.34);
     color: var(--heading-color) !important;
     font-size: 0.72rem;
     font-weight: 700;
@@ -477,7 +583,7 @@ body,
 .md-typeset .repo-button:hover {
     transform: translateY(-1px);
     border-color: var(--accent);
-    background: rgba(97, 62, 255, 0.09);
+    background: rgba(31, 79, 216, 0.09);
     color: var(--accent) !important;
 }
 
@@ -512,7 +618,7 @@ body,
     font-weight: 600;
     letter-spacing: 0.05em;
     margin-bottom: 1.1rem;
-    box-shadow: 0 2px 8px rgba(10, 0, 90, 0.2);
+    box-shadow: 0 2px 8px rgba(11, 31, 77, 0.2);
 }
 
 .version-badge::before {
@@ -528,20 +634,20 @@ body,
 .md-typeset details {
     border-radius: 10px;
     border-left-width: 4px;
-    box-shadow: 0 2px 8px rgba(10, 0, 90, 0.06);
+    box-shadow: 0 2px 8px rgba(11, 31, 77, 0.06);
     font-size: 0.78rem;
 }
 
 .md-typeset .admonition.info,
 .md-typeset details.info {
     border-left-color: var(--complement) !important;
-    background-color: rgba(63, 40, 166, 0.1) !important;
+    background-color: rgba(22, 58, 158, 0.1) !important;
 }
 
 .md-typeset .admonition.info>.admonition-title,
 .md-typeset details.info>summary {
-    background-color: rgba(63, 40, 166, 0.2) !important;
-    color: #0A005A !important;
+    background-color: rgba(22, 58, 158, 0.2) !important;
+    color: #0B1F4D !important;
 }
 
 .md-typeset .admonition.warning,
@@ -559,12 +665,12 @@ body,
 .md-typeset .admonition.success,
 .md-typeset details.success {
     border-left-color: var(--navy) !important;
-    background-color: rgba(10, 0, 90, 0.07) !important;
+    background-color: rgba(11, 31, 77, 0.07) !important;
 }
 
 .md-typeset .admonition.success>.admonition-title,
 .md-typeset details.success>summary {
-    background-color: rgba(10, 0, 90, 0.12) !important;
+    background-color: rgba(11, 31, 77, 0.12) !important;
     color: var(--heading-color) !important;
 }
 
@@ -572,8 +678,8 @@ body,
    CÓDIGO INLINE
    ===================================================== */
 .md-typeset code {
-    background-color: rgba(63, 40, 166, 0.15);
-    border: 1px solid rgba(63, 40, 166, 0.3);
+    background-color: rgba(22, 58, 158, 0.15);
+    border: 1px solid rgba(22, 58, 158, 0.3);
     border-radius: 4px;
     padding: 0.12em 0.45em;
     font-size: 0.83em;
@@ -590,7 +696,7 @@ body,
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-    box-shadow: 0 4px 12px rgba(97, 62, 255, 0.4);
+    box-shadow: 0 4px 12px rgba(31, 79, 216, 0.4);
 }
 
 /* =====================================================
@@ -598,7 +704,7 @@ body,
    ===================================================== */
 .md-footer__link {
     background-color: var(--light-cream);
-    border: 1px solid rgba(63, 40, 166, 0.3);
+    border: 1px solid rgba(22, 58, 158, 0.3);
     border-radius: 10px;
     padding: 0.55rem 0.85rem;
     transition: border-color 0.15s, box-shadow 0.15s;
@@ -606,7 +712,7 @@ body,
 
 .md-footer__link:hover {
     border-color: var(--accent);
-    box-shadow: 0 4px 12px rgba(97, 62, 255, 0.12);
+    box-shadow: 0 4px 12px rgba(31, 79, 216, 0.12);
 }
 
 .md-footer__title {
@@ -632,7 +738,7 @@ body,
 
 .md-footer-meta__inner {
     font-size: 0.75rem;
-    color: rgba(217, 212, 255, 0.6) !important;
+    color: rgba(220, 229, 250, 0.6) !important;
 }
 
 .md-footer-meta a {
@@ -663,13 +769,13 @@ body,
    SEPARADORES E BLOCKQUOTES
    ===================================================== */
 .md-typeset hr {
-    border-color: rgba(63, 40, 166, 0.3);
+    border-color: rgba(22, 58, 158, 0.3);
     margin: 1.2rem 0;
 }
 
 .md-typeset blockquote {
     border-left: 3px solid var(--complement);
-    background-color: rgba(217, 212, 255, 0.45);
+    background-color: rgba(220, 229, 250, 0.45);
     border-radius: 0 8px 8px 0;
     padding: 0.55rem 0.85rem;
     color: var(--md-default-fg-color);
@@ -708,15 +814,15 @@ body,
 
 .schedule-chip--concepcao,
 .schedule-row--concepcao .schedule-phase {
-    background: rgba(63, 40, 166, 0.18);
-    border-color: rgba(63, 40, 166, 0.42);
+    background: rgba(22, 58, 158, 0.18);
+    border-color: rgba(22, 58, 158, 0.42);
     color: var(--complement);
 }
 
 .schedule-chip--elaboracao,
 .schedule-row--elaboracao .schedule-phase {
-    background: rgba(217, 212, 255, 0.18);
-    border-color: rgba(217, 212, 255, 0.38);
+    background: rgba(220, 229, 250, 0.18);
+    border-color: rgba(220, 229, 250, 0.38);
     color: var(--vanilla);
 }
 
@@ -729,16 +835,16 @@ body,
 
 .schedule-chip--transicao,
 .schedule-row--transicao .schedule-phase {
-    background: rgba(97, 62, 255, 0.16);
-    border-color: rgba(97, 62, 255, 0.42);
+    background: rgba(31, 79, 216, 0.16);
+    border-color: rgba(31, 79, 216, 0.42);
     color: var(--accent);
 }
 
 [data-md-color-scheme="default"] .schedule-chip--elaboracao,
 [data-md-color-scheme="default"] .schedule-row--elaboracao .schedule-phase {
-    background: rgba(97, 62, 255, 0.1);
-    border-color: rgba(97, 62, 255, 0.28);
-    color: #3F28A6;
+    background: rgba(31, 79, 216, 0.1);
+    border-color: rgba(31, 79, 216, 0.28);
+    color: #163A9E;
 }
 
 .md-typeset .schedule-table {
@@ -746,10 +852,10 @@ body,
     border-collapse: separate;
     border-spacing: 0;
     overflow: hidden;
-    border: 1px solid rgba(63, 40, 166, 0.28);
+    border: 1px solid rgba(22, 58, 158, 0.28);
     border-radius: 8px;
-    background: rgba(10, 0, 90, 0.14);
-    box-shadow: 0 2px 12px rgba(10, 0, 90, 0.08);
+    background: rgba(11, 31, 77, 0.14);
+    box-shadow: 0 2px 12px rgba(11, 31, 77, 0.08);
     font-size: 0.72rem;
 }
 
@@ -766,17 +872,17 @@ body,
 
 .md-typeset .schedule-table td {
     padding: 0.62rem 0.65rem;
-    border-top: 1px solid rgba(63, 40, 166, 0.18);
+    border-top: 1px solid rgba(22, 58, 158, 0.18);
     color: var(--md-typeset-color);
     vertical-align: top;
 }
 
 .md-typeset .schedule-table tr {
-    background: rgba(217, 212, 255, 0.025);
+    background: rgba(220, 229, 250, 0.025);
 }
 
 .md-typeset .schedule-table tr:hover td {
-    background: rgba(97, 62, 255, 0.07);
+    background: rgba(31, 79, 216, 0.07);
 }
 
 .md-typeset .schedule-table td:first-child {
@@ -809,26 +915,26 @@ body,
 
 .schedule-status {
     padding: 0.14rem 0.5rem;
-    background: rgba(63, 40, 166, 0.16);
+    background: rgba(22, 58, 158, 0.16);
     color: var(--complement);
-    border: 1px solid rgba(63, 40, 166, 0.36);
+    border: 1px solid rgba(22, 58, 158, 0.36);
     font-size: 0.64rem;
 }
 
 .md-typeset .schedule-activity {
     display: block;
     padding: 0.42rem 0.55rem;
-    border: 1px solid rgba(63, 40, 166, 0.22);
+    border: 1px solid rgba(22, 58, 158, 0.22);
     border-radius: 6px;
-    background: rgba(217, 212, 255, 0.035);
+    background: rgba(220, 229, 250, 0.035);
     color: var(--md-typeset-color) !important;
     line-height: 1.45;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .md-typeset .schedule-activity:hover {
-    border-color: rgba(97, 62, 255, 0.55);
-    background: rgba(97, 62, 255, 0.1);
+    border-color: rgba(31, 79, 216, 0.55);
+    background: rgba(31, 79, 216, 0.1);
     color: var(--accent) !important;
 }
 
@@ -842,7 +948,7 @@ body,
 }
 
 [data-md-color-scheme="default"] .md-typeset .schedule-table tr {
-    background: rgba(217, 212, 255, 0.28);
+    background: rgba(220, 229, 250, 0.28);
 }
 
 [data-md-color-scheme="default"] .md-typeset .schedule-table td {
@@ -894,12 +1000,12 @@ body,
     box-sizing: border-box;
     min-height: 2.55rem;
     padding: 0.55rem 0.75rem;
-    border: 1px solid rgba(63, 40, 166, 0.32);
+    border: 1px solid rgba(22, 58, 158, 0.32);
     border-left: 3px solid var(--complement);
     border-radius: 8px;
-    background-color: rgba(217, 212, 255, 0.25);
+    background-color: rgba(220, 229, 250, 0.25);
     color: var(--heading-color) !important;
-    box-shadow: 0 1px 6px rgba(10, 0, 90, 0.05);
+    box-shadow: 0 1px 6px rgba(11, 31, 77, 0.05);
     line-height: 1.3;
     text-decoration: none;
     transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -907,7 +1013,7 @@ body,
 
 .md-typeset .uc-link-card:hover {
     border-color: var(--accent);
-    background-color: rgba(97, 62, 255, 0.08);
+    background-color: rgba(31, 79, 216, 0.08);
     color: var(--accent) !important;
 }
 
@@ -924,10 +1030,10 @@ body,
    ===================================================== */
 .traceability-shell {
     margin: 1rem 0 1.4rem;
-    border: 1px solid rgba(63, 40, 166, 0.32);
+    border: 1px solid rgba(22, 58, 158, 0.32);
     border-radius: 8px;
     overflow: hidden;
-    background: rgba(217, 212, 255, 0.18);
+    background: rgba(220, 229, 250, 0.18);
 }
 
 .traceability-toolbar {
@@ -935,16 +1041,16 @@ body,
     flex-wrap: wrap;
     gap: 0.45rem;
     padding: 0.55rem;
-    border-bottom: 1px solid rgba(63, 40, 166, 0.24);
-    background: rgba(10, 0, 90, 0.04);
+    border-bottom: 1px solid rgba(22, 58, 158, 0.24);
+    background: rgba(11, 31, 77, 0.04);
 }
 
 .traceability-toolbar button {
     min-height: 1.75rem;
     padding: 0.28rem 0.6rem;
-    border: 1px solid rgba(63, 40, 166, 0.36);
+    border: 1px solid rgba(22, 58, 158, 0.36);
     border-radius: 7px;
-    background: rgba(217, 212, 255, 0.45);
+    background: rgba(220, 229, 250, 0.45);
     color: var(--heading-color);
     cursor: pointer;
     font-size: 0.68rem;
@@ -955,7 +1061,7 @@ body,
 
 .traceability-toolbar button:hover {
     border-color: var(--accent);
-    background: rgba(97, 62, 255, 0.1);
+    background: rgba(31, 79, 216, 0.1);
     color: var(--accent);
 }
 
@@ -994,16 +1100,16 @@ body,
 
 .trace-dot--pending {
     background: rgba(255, 255, 255, 0.74);
-    border-color: rgba(10, 0, 90, 0.45);
+    border-color: rgba(11, 31, 77, 0.45);
 }
 
 .traceability-map {
     height: min(72vh, 720px);
     min-height: 480px;
     background:
-        linear-gradient(rgba(63, 40, 166, 0.14) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(63, 40, 166, 0.14) 1px, transparent 1px),
-        #F2F1F6;
+        linear-gradient(rgba(22, 58, 158, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(22, 58, 158, 0.14) 1px, transparent 1px),
+        #F3F6FB;
     background-size: 32px 32px;
     cursor: grab;
     touch-action: none;
@@ -1018,7 +1124,7 @@ body,
     height: 100vh;
     margin: 0;
     border-radius: 0;
-    background-color: #F2F1F6;
+    background-color: #F3F6FB;
 }
 
 .traceability-shell:fullscreen .traceability-map {
@@ -1034,13 +1140,13 @@ body,
 
 .trace-link {
     fill: none;
-    stroke: rgba(10, 0, 90, 0.46);
+    stroke: rgba(11, 31, 77, 0.46);
     stroke-width: 1.7;
 }
 
 .trace-node rect {
     stroke-width: 1.4;
-    filter: drop-shadow(0 2px 4px rgba(10, 0, 90, 0.12));
+    filter: drop-shadow(0 2px 4px rgba(11, 31, 77, 0.12));
 }
 
 .trace-node {
@@ -1058,7 +1164,7 @@ body,
 }
 
 .trace-node--problem rect {
-    fill: rgba(97, 62, 255, 0.12);
+    fill: rgba(31, 79, 216, 0.12);
     stroke: var(--accent);
 }
 
@@ -1068,23 +1174,23 @@ body,
 }
 
 .trace-node--oe rect {
-    fill: rgba(10, 0, 90, 0.09);
+    fill: rgba(11, 31, 77, 0.09);
     stroke: var(--heading-color);
 }
 
 .trace-node--cp rect {
-    fill: rgba(63, 40, 166, 0.18);
+    fill: rgba(22, 58, 158, 0.18);
     stroke: var(--complement);
 }
 
 .trace-node--uc rect {
-    fill: rgba(217, 212, 255, 0.88);
-    stroke: rgba(97, 62, 255, 0.7);
+    fill: rgba(220, 229, 250, 0.88);
+    stroke: rgba(31, 79, 216, 0.7);
 }
 
 .trace-node--rf rect {
     fill: rgba(255, 255, 255, 0.9);
-    stroke: rgba(63, 40, 166, 0.5);
+    stroke: rgba(22, 58, 158, 0.5);
 }
 
 .trace-node--rnf rect {
@@ -1165,14 +1271,14 @@ body,
 
     0%,
     65% {
-        background-color: rgba(97, 62, 255, 0.2);
-        box-shadow: 0 0 0 3px rgba(97, 62, 255, 0.28);
+        background-color: rgba(31, 79, 216, 0.2);
+        box-shadow: 0 0 0 3px rgba(31, 79, 216, 0.28);
         color: var(--accent);
     }
 
     100% {
         background-color: transparent;
-        box-shadow: 0 0 0 0 rgba(97, 62, 255, 0);
+        box-shadow: 0 0 0 0 rgba(31, 79, 216, 0);
         color: inherit;
     }
 }
@@ -1214,9 +1320,9 @@ body,
 .evidence-image-grid figure {
     margin: 0;
     padding: 0.55rem;
-    border: 1px solid rgba(63, 40, 166, 0.24);
+    border: 1px solid rgba(22, 58, 158, 0.24);
     border-radius: 8px;
-    background: rgba(217, 212, 255, 0.28);
+    background: rgba(220, 229, 250, 0.28);
 }
 
 .evidence-image-grid img {
