@@ -113,6 +113,18 @@ class TestContratosGovDagsIntegrity:
         assert dag.default_args["owner"] == "mgi"
         assert dag.description
 
+    def test_contrato_responsavel_tem_metadados_do_dominio(self, dagbag: DagBag) -> None:
+        dag = dagbag.dags["contrato_responsavel_ingest_dag"]
+        assert {"sistema:contratos_gov", "dominio:contratacoes"}.issubset(dag.tags)
+        assert dag.default_args["owner"] == "mgi"
+        assert dag.description
+
+    def test_contrato_preposto_tem_metadados_do_dominio(self, dagbag: DagBag) -> None:
+        dag = dagbag.dags["contrato_preposto_ingest_dag"]
+        assert {"sistema:contratos_gov", "dominio:contratacoes"}.issubset(dag.tags)
+        assert dag.default_args["owner"] == "mgi"
+        assert dag.description
+
     def test_contrato_terceirizado_tem_metadados_do_dominio(self, dagbag: DagBag) -> None:
         dag = dagbag.dags["contrato_terceirizado_ingest_dag"]
         assert {"sistema:contratos_gov", "dominio:contratacoes"}.issubset(dag.tags)
