@@ -32,8 +32,8 @@ são abertos contra o repositório da organização,
 | PRs submetidos | 23 (21 no upstream, 2 internos ao fork) |
 | PRs aceitos (merge) | 4 (no upstream) |
 | PRs aprovados aguardando merge | 1 ([#49](https://github.com/GovHub-br/gov-hub/pull/49)) |
-| Commits da equipe nas entregas técnicas | 72 |
-| Commits com coautoria registrada de colegas da equipe | 41 de 72 (57%) |
+| Commits da equipe nas entregas técnicas | 73 |
+| Commits com coautoria registrada de colegas da equipe | 41 de 73 (56%) |
 | DAGs de ingestão novas | 18 entidades do `contratos_gov` |
 
 !!! info "Números de 01/12/2026"

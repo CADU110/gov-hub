@@ -49,8 +49,11 @@ cabeçalhos de contratos ativos.
 ### Grupo 4 — [#17](https://github.com/GovHub-br/gov-hub/issues/17) `orgao_contratante`
 
 - PR [#39](https://github.com/GovHub-br/gov-hub/pull/39), aberto em 23/09 e
-  aceito em 28/09 (+1.525 linhas, 16 arquivos). Primeira issue da equipe
-  fechada no GitHub.
+  aceito em 28/09. Primeira issue da equipe fechada no GitHub.
+- Criou a DAG diária de órgãos e os testes. Antes de gravar, a DAG recusa
+  resposta vazia, código fora do formato de cinco dígitos e código duplicado.
+- Em 23/09, a API devolveu 600 órgãos. Duas execuções no warehouse mantiveram
+  600 linhas, com os mesmos códigos da API e os zeros à esquerda preservados.
 
 ## Fora das issues
 

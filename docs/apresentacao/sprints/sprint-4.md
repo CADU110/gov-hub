@@ -60,6 +60,22 @@ PRs aceitos: 0**.
 
 ### Grupo 4 — [#31](https://github.com/GovHub-br/gov-hub/issues/31) `contrato_despesa_acessoria`
 
-- DAG e descrição no catálogo em 25/11, a partir do código-fonte da API (a
-  entidade veio vazia nas amostras). PR
-  [#82](https://github.com/GovHub-br/gov-hub/pull/82) em 25/11.
+- DAG, testes, nota de ingestão e descrição no catálogo em 25/11. PR
+  [#82](https://github.com/GovHub-br/gov-hub/pull/82) aberto no mesmo dia.
+- Em 24 e 25/11, em duas redes, o servidor encerrou a conexão sem responder.
+  A estrutura foi lida do código-fonte público do Comprasnet Contratos.
+- Antes de gravar as despesas de um contrato, a DAG confere se pertencem a
+  ele, se têm `id` e se nenhum `id` se repete. Os 16 casos de teste novos usam
+  a API simulada.
+- Em 01/12, com a API de volta, uma consulta a 500 contratos encontrou um
+  registro, no contrato 3670 (UG 110161). Os sete campos previstos vieram no
+  formato esperado. A descrição `TESTE` e o valor `1,00` indicam um cadastro de
+  teste na origem.
+- No mesmo dia, a função de ingestão foi executada fora do Airflow, com a API
+  real e um Postgres temporário. Duas execuções mantiveram uma linha,
+  atualizaram `dt_ingest` e gravaram os sete campos iguais aos da API.
+- Falta executar a DAG no Airflow e conferir, com mais registros, a unicidade
+  do `id` e a classificação da entidade.
+- ArtyMend07 é autor dos três commits desta entrega. Os dois de 25/11 têm
+  johnaopedro, frmiza e gabrielfreitass1 como coautores. O de 01/12, que
+  registra a validação contra a API, não tem coautor. [Commit da validação](https://github.com/CADU110/gov-hub/commit/deb2c150fa404a0edef420331c6dfbf96635a60b)

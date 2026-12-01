@@ -29,6 +29,9 @@ A amostra de terceirizados confirmou os 19 campos previstos e a unicidade de
 `id`, o que permitiu habilitar a DAG no PR.
 [Medição de arquivos](https://github.com/CADU110/gov-hub/blob/944cba1878f9eb6035d1fe27b9ae656ea9af522a/docs/notas/contratos-gov-ingestao.md) · [PR de arquivos](https://github.com/GovHub-br/gov-hub/pull/85) · [PR de terceirizados](https://github.com/GovHub-br/gov-hub/pull/84)
 
+O grupo 4 também não conseguiu resposta em 24 e 25/11 e usou o mesmo
+código-fonte para as despesas acessórias.
+
 ## Dados da fonte diferentes do que o catálogo previa
 
 - O mesmo `id` de empenho aparece em vários contratos (a fonte usa uma tabela
@@ -36,7 +39,10 @@ A amostra de terceirizados confirmou os 19 campos previstos e a unicidade de
 - Valores monetários chegam como texto em formato brasileiro
   (`"7.532.888,13"`), e campos terminados em `_id` trazem rótulo de texto em
   vez de código.
-- Despesas acessórias e ocorrências vieram vazias nas amostras documentadas.
+- Ocorrências vieram vazias nas amostras documentadas. Em 01/12, a consulta
+  de despesas acessórias em 500 contratos encontrou um registro, com
+  descrição `TESTE` e valor `1,00`. Ele confirmou o formato, e a unicidade de
+  `id` segue pendente de validação.
   Para domicílio bancário, em 01/12, um dos 40 contratos consultados retornou
   dados e permitiu confirmar o formato. A unicidade da chave segue pendente de
   validação. [Medição de domicílio bancário](https://github.com/CADU110/gov-hub/commit/8427361e16cc9b9a13d8a494ff250817de1915b3)
@@ -46,9 +52,9 @@ A amostra de terceirizados confirmou os 19 campos previstos e a unicidade de
 
 ## Fila de revisão no upstream
 
-Em 01/12, dos 20 PRs que a equipe abriu no upstream, 4 já tinham merge.
-Entre os 16 abertos, o #49 estava aprovado, o #50 tinha mudanças solicitadas
-e 14 aguardavam aprovação. Em alguns PRs, a revisão automática do Copilot não
+Em 01/12, dos 21 PRs que a equipe abriu no upstream, 4 já tinham merge.
+Entre os 17 abertos, o #49 estava aprovado, o #50 tinha mudanças solicitadas
+e 15 aguardavam aprovação. Em alguns PRs, a revisão automática do Copilot não
 rodou porque a cota de quem a pediu tinha acabado.
 
 Em 01/12, apenas a [issue #17](https://github.com/GovHub-br/gov-hub/issues/17)

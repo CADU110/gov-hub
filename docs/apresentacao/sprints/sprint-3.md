@@ -44,6 +44,12 @@ no fork · PRs aceitos: 0**.
   ([fork #3](https://github.com/CADU110/gov-hub/pull/3), gabrielfreitass1)
   foi aberta contra a `main` do fork e fechada; o PR que vale é o
   [#57](https://github.com/GovHub-br/gov-hub/pull/57) (ArtyMend07, 27/10).
+- A DAG descarta cópias idênticas no mesmo contrato. Se o mesmo `id` vier com
+  conteúdo diferente, ela falha antes de gravar.
+- Em 50 contratos da UG 201057, gravou 7 garantias com os valores conferidos
+  na API. A segunda execução no warehouse não duplicou linhas.
+- Nos 178 contratos ativos e inativos da mesma UG, a medição encontrou 14
+  garantias, sem `id` repetido.
 
 ## Fora das issues
 

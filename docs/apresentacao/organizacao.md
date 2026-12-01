@@ -21,7 +21,7 @@ Levantadas no GitHub em 01/12/2026, nas branches de trabalho e nos PRs.
 
 ### Commits por membro
 
-Dos **72 commits** das entregas, **41 (57%)** registram coautoria de colegas
+Dos **73 commits** das entregas, **41 (56%)** registram coautoria de colegas
 (`Co-authored-by`). Cada pessoa ganha uma participação por commit em que
 aparece como autora ou coautora.
 
@@ -36,11 +36,11 @@ aparece como autora ou coautora.
 | henriquecarv3 | 3 | 8 | 8 | 0 | 0 | **8** |
 | WolffStein | 3 | 11 | 11 | 0 | 0 | **11** |
 | CADU110 | 3 | 7 | 7 | 0 | 0 | **7** |
-| ArtyMend07 | 4 | 5 | 0 | 5 | 6 | **11** |
+| ArtyMend07 | 4 | 6 | 1 | 5 | 6 | **12** |
 | johnaopedro | 4 | 8 | 2 | 6 | 5 | **13** |
 | gabrielfreitass1 | 4 | 0 | 0 | 0 | 9 | **9** |
 | frmiza | 4 | 0 | 0 | 0 | 11 | **11** |
-| **Total** | | **72** | **31** | **41** | **91** | **163** |
+| **Total** | | **73** | **32** | **41** | **91** | **164** |
 
 !!! tip "Como ler"
     - O grupo 3 dividiu o trabalho entre commits: no [fork #1](https://github.com/CADU110/gov-hub/pull/1/commits),
