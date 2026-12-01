@@ -27,7 +27,7 @@ logo depois do TLS, de duas redes diferentes, inclusive na página inicial.
 **Como lidamos:** a estrutura do payload foi lida do código-fonte público do
 Comprasnet Contratos; a medição ficou reproduzível por script e por teste de
 integração, para ser refeita quando a API voltar; e a DAG de terceirizados
-foi entregue desligada no `dag_selector`.
+foi entregue desligada no `dag_selector` ([#84](https://github.com/GovHub-br/gov-hub/pull/84)).
 
 ## Dados da fonte diferentes do que o catálogo previa
 

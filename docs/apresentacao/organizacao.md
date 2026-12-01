@@ -21,7 +21,7 @@ dia 20, antes das demais.
 **Por quê:** todas as DAGs precisam das mesmas respostas: com que
 concorrência chamar a API, em que horário rodar, quantos contratos
 detalhar. O trio 1 fez o teste de carga e registrou essas decisões nas
-[notas da ingestão](../notas/contratos-gov-ingestao.md), e as outras issues
+[notas da ingestão](https://github.com/GovHub-br/gov-hub/blob/main/docs/notas/contratos-gov-ingestao.md), e as outras issues
 as consomem como dado de entrada, em vez de cada trio decidir de novo.
 
 ## 3. Sequenciar os trios pela dependência entre as DAGs
@@ -66,8 +66,8 @@ sub-recursos do trio 3: inativo ([#19](https://github.com/GovHub-br/gov-hub/issu
 de escopo nasceu com empenhos, a validação de `contrato_id` com itens).
 Esperar cada merge para começar a issue seguinte teria parado a equipe. O
 custo é que um PR aberto cedo mostra o diff das issues de baixo; por isso o
-trio 3 segurou os PRs de cronograma, arquivos e terceirizados até o anterior
-entrar. A ordem foi combinada com o revisor no
+trio 3 segurou os PRs de cronograma e arquivos até o anterior entrar (o de
+terceirizados foi aberto em 01/12, no [#84](https://github.com/GovHub-br/gov-hub/pull/84)). A ordem foi combinada com o revisor no
 [#49](https://github.com/GovHub-br/gov-hub/pull/49) e registrada nas notas da
 branch de arquivos.
 
@@ -98,7 +98,7 @@ issue os duplicaria em dois PRs.
 
 **Decisão:** o que é "como operar" a ingestão (concorrência, horários,
 escopo, chave de cada entidade, particularidades do payload) fica em
-[`docs/notas/contratos-gov-ingestao.md`](../notas/contratos-gov-ingestao.md),
+[`docs/notas/contratos-gov-ingestao.md`](https://github.com/GovHub-br/gov-hub/blob/main/docs/notas/contratos-gov-ingestao.md),
 com a medição que sustenta cada escolha. ADR só para arquitetura.
 
 **Por quê:** as decisões operacionais mudam com a medição seguinte; o ADR
@@ -112,5 +112,5 @@ issue, e cada sub-recurso acrescentou a sua seção.
 para medir, a decisão é marcada como hipótese.
 
 **Exemplo:** a medição de empenhos mudou a chave primária de `id` para
-`(contrato_id, id)`; a de terceirizados não pôde ser feita, e a DAG foi
+`(contrato_id, id)`; a de terceirizados ([#84](https://github.com/GovHub-br/gov-hub/pull/84)) não pôde ser feita, e a DAG foi
 entregue desligada em vez de ligada às cegas.

@@ -13,10 +13,10 @@ vieram vazios em toda amostra da API.
 | 2 | [#28](https://github.com/GovHub-br/gov-hub/issues/28) `contrato_responsavel` | sim | [#83](https://github.com/GovHub-br/gov-hub/pull/83) | em revisão |
 | 2 | [#29](https://github.com/GovHub-br/gov-hub/issues/29) `contrato_preposto` | sim | [#80](https://github.com/GovHub-br/gov-hub/pull/80) | em revisão |
 | 3 | [#27](https://github.com/GovHub-br/gov-hub/issues/27) `contrato_arquivo` | parcial | — | em branch; medição contra a API bloqueada |
-| 3 | [#30](https://github.com/GovHub-br/gov-hub/issues/30) `contrato_terceirizado` | parcial | — | em branch; DAG entregue desligada |
+| 3 | [#30](https://github.com/GovHub-br/gov-hub/issues/30) `contrato_terceirizado` | parcial | [#84](https://github.com/GovHub-br/gov-hub/pull/84) | em revisão; DAG entregue desligada |
 | 4 | [#31](https://github.com/GovHub-br/gov-hub/issues/31) `contrato_despesa_acessoria` | sim | [#82](https://github.com/GovHub-br/gov-hub/pull/82) | em revisão |
 
-**Planejadas: 7 · Executadas: 5 completas e 2 parciais · PRs submetidos: 5 ·
+**Planejadas: 7 · Executadas: 5 completas e 2 parciais · PRs submetidos: 6 ·
 PRs aceitos: 0**.
 
 ## O que cada trio entregou
@@ -50,10 +50,10 @@ PRs aceitos: 0**.
   lista vazia em toda amostra e, a partir de 25/11, passou a recusar conexão.
   A DAG foi entregue **fora do `dag_selector`**, como a própria issue previa
   para esse caso: ligá-la significaria milhares de chamadas semanais gravando
-  dado pessoal que ninguém conferiu contra a fonte.
-- **Por que "parcial" e sem PR:** a medição contra a API, critério das duas
-  issues, não pôde ser feita com a API fora do ar para a rede de
-  desenvolvimento; e as branches saem da de cronograma ([#24](https://github.com/GovHub-br/gov-hub/issues/24)), que por sua vez
+  dado pessoal que ninguém conferiu contra a fonte. PR [#84](https://github.com/GovHub-br/gov-hub/pull/84) em 01/12.
+- **Por que "parcial":** a medição contra a API, critério das duas issues,
+  não pôde ser feita com a API fora do ar para a rede de desenvolvimento.
+  Arquivos ainda está sem PR porque a branch sai da de cronograma ([#24](https://github.com/GovHub-br/gov-hub/issues/24)), que por sua vez
   espera o [#55](https://github.com/GovHub-br/gov-hub/pull/55). A ordem de entrada ficou registrada nas notas da branch.
 
 ### Trio 4 — [#31](https://github.com/GovHub-br/gov-hub/issues/31) `contrato_despesa_acessoria`

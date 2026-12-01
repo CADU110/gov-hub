@@ -15,7 +15,7 @@ helpers, macros dbt, catálogo de chaves) e o código dos órgãos consumidores
 | Object storage local | MinIO |
 | Consumo | Apache Superset |
 
-As decisões de arquitetura estão registradas nos [ADRs](../adr/README.md).
+As decisões de arquitetura estão registradas nos [ADRs](https://github.com/GovHub-br/gov-hub/blob/main/docs/adr/README.md).
 As que mais pesaram no nosso trabalho:
 
 - **ADR-0011 e ADR-0021**: nenhuma DAG de ingestão importa cliente de banco.
@@ -79,4 +79,4 @@ Cada DAG segue o mesmo molde:
 
 As medições e decisões operacionais de cada entidade (concorrência, horários,
 escopo, chaves primárias, particularidades do payload) estão nas
-[notas da ingestão](../notas/contratos-gov-ingestao.md).
+[notas da ingestão](https://github.com/GovHub-br/gov-hub/blob/main/docs/notas/contratos-gov-ingestao.md).

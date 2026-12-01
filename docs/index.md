@@ -26,10 +26,10 @@ são abertos contra o repositório da organização,
 |---|---|
 | Sprints | 4 |
 | Issues planejadas para a equipe | 19 ([#15](https://github.com/GovHub-br/gov-hub/issues/15) a [#33](https://github.com/GovHub-br/gov-hub/issues/33)) |
-| Issues com implementação entregue | 19 de 19 (16 com PR aberto, 3 em branch aguardando a ordem de merge) |
+| Issues com implementação entregue | 19 de 19 (17 com PR aberto, 2 em branch aguardando a ordem de merge) |
 | Issues fechadas no GitHub | 1 ([#17](https://github.com/GovHub-br/gov-hub/issues/17)) — as demais fecham quando o PR entrar na `main` do upstream |
-| PRs submetidos | 22 (19 no upstream, 3 internos ao fork) |
-| PRs aceitos (merge) | 5 (4 no upstream, 1 interno ao fork) |
+| PRs submetidos | 22 (20 no upstream, 2 internos ao fork) |
+| PRs aceitos (merge) | 4 (no upstream) |
 | PRs aprovados aguardando merge | 1 ([#49](https://github.com/GovHub-br/gov-hub/pull/49)) |
 | Commits da equipe (sem merges, deduplicados) | 72 |
 | Commits feitos em par (com `Co-authored-by`) | 42 de 72 (58%) |

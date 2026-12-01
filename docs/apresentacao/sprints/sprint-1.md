@@ -10,11 +10,10 @@ cabeçalhos de contratos ativos.
 |---|---|---|---|---|---|
 | 1 | [#15](https://github.com/GovHub-br/gov-hub/issues/15) fundação | preparação; precisa ocorrer antes das outras, até o dia 20 | sim | [#38](https://github.com/GovHub-br/gov-hub/pull/38) | **aceito** em 28/09 |
 | 2 | [#16](https://github.com/GovHub-br/gov-hub/issues/16) `unidade_contratante` | entregar até o dia 24 | sim | [#40](https://github.com/GovHub-br/gov-hub/pull/40) | em revisão |
-| 3 | [#18](https://github.com/GovHub-br/gov-hub/issues/18) `contrato_ativo` | começa quando o trio 2 terminar | sim | [fork #1](https://github.com/CADU110/gov-hub/pull/1), levado no [#40](https://github.com/GovHub-br/gov-hub/pull/40) | **aceito no fork** em 01/10 |
+| 3 | [#18](https://github.com/GovHub-br/gov-hub/issues/18) `contrato_ativo` | começa quando o trio 2 terminar | sim | [#40](https://github.com/GovHub-br/gov-hub/pull/40) (integrado no [fork #1](https://github.com/CADU110/gov-hub/pull/1)) | em revisão |
 | 4 | [#17](https://github.com/GovHub-br/gov-hub/issues/17) `orgao_contratante` | em paralelo | sim | [#39](https://github.com/GovHub-br/gov-hub/pull/39) | **aceito** em 28/09; issue fechada |
 
-**Planejadas: 4 · Executadas: 4 · PRs submetidos: 4 · PRs aceitos: 3**
-(2 no upstream, 1 no fork).
+**Planejadas: 4 · Executadas: 4 · PRs submetidos: 3 · PRs aceitos: 2**.
 
 ## O que cada trio entregou
 
@@ -28,7 +27,7 @@ cabeçalhos de contratos ativos.
   2 e 4, zero erro) e fixou as decisões operacionais que as outras issues
   consomem: concorrência 4, horários fora da janela do Compras.gov.br,
   escopo de detalhamento por órgão. Ver as
-  [notas da ingestão](../../notas/contratos-gov-ingestao.md).
+  [notas da ingestão](https://github.com/GovHub-br/gov-hub/blob/main/docs/notas/contratos-gov-ingestao.md).
 
 ### Trio 2 — [#16](https://github.com/GovHub-br/gov-hub/issues/16) `unidade_contratante`
 

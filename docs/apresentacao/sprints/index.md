@@ -24,7 +24,7 @@ branch** = implementação pronta no fork, PR ainda não aberto.
 | 1 | [#15](https://github.com/GovHub-br/gov-hub/issues/15) fundação | 1 | sim | [#38](https://github.com/GovHub-br/gov-hub/pull/38) | aceito em 28/09 |
 | 1 | [#16](https://github.com/GovHub-br/gov-hub/issues/16) `unidade_contratante` | 2 | sim | [#40](https://github.com/GovHub-br/gov-hub/pull/40) | em revisão |
 | 1 | [#17](https://github.com/GovHub-br/gov-hub/issues/17) `orgao_contratante` | 4 | sim | [#39](https://github.com/GovHub-br/gov-hub/pull/39) | aceito em 28/09, issue fechada |
-| 1 | [#18](https://github.com/GovHub-br/gov-hub/issues/18) `contrato_ativo` | 3 | sim | [fork #1](https://github.com/CADU110/gov-hub/pull/1) → [#40](https://github.com/GovHub-br/gov-hub/pull/40) | aceito no fork em 01/10; segue no [#40](https://github.com/GovHub-br/gov-hub/pull/40) |
+| 1 | [#18](https://github.com/GovHub-br/gov-hub/issues/18) `contrato_ativo` | 3 | sim | [#40](https://github.com/GovHub-br/gov-hub/pull/40) (integrado no [fork #1](https://github.com/CADU110/gov-hub/pull/1)) | em revisão |
 | 2 | [#19](https://github.com/GovHub-br/gov-hub/issues/19) `contrato_inativo` | 1 | sim | [#49](https://github.com/GovHub-br/gov-hub/pull/49) | aprovado, aguarda o [#40](https://github.com/GovHub-br/gov-hub/pull/40) |
 | 2 | [#20](https://github.com/GovHub-br/gov-hub/issues/20) `contrato_historico` | 2 | sim | [#62](https://github.com/GovHub-br/gov-hub/pull/62) | em revisão |
 | 2 | [#21](https://github.com/GovHub-br/gov-hub/issues/21) `contrato_item` | 3 | sim | [#55](https://github.com/GovHub-br/gov-hub/pull/55) | em revisão |
@@ -38,7 +38,7 @@ branch** = implementação pronta no fork, PR ainda não aberto.
 | 4 | [#28](https://github.com/GovHub-br/gov-hub/issues/28) `contrato_responsavel` | 2 | sim | [#83](https://github.com/GovHub-br/gov-hub/pull/83) | em revisão |
 | 4 | [#29](https://github.com/GovHub-br/gov-hub/issues/29) `contrato_preposto` | 2 | sim | [#80](https://github.com/GovHub-br/gov-hub/pull/80) | em revisão |
 | 4 | [#27](https://github.com/GovHub-br/gov-hub/issues/27) `contrato_arquivo` | 3 | parcial | — | em branch; medição contra a API bloqueada |
-| 4 | [#30](https://github.com/GovHub-br/gov-hub/issues/30) `contrato_terceirizado` | 3 | parcial | — | em branch; DAG entregue desligada |
+| 4 | [#30](https://github.com/GovHub-br/gov-hub/issues/30) `contrato_terceirizado` | 3 | parcial | [#84](https://github.com/GovHub-br/gov-hub/pull/84) | em revisão; DAG entregue desligada |
 | 4 | [#31](https://github.com/GovHub-br/gov-hub/issues/31) `contrato_despesa_acessoria` | 4 | sim | [#82](https://github.com/GovHub-br/gov-hub/pull/82) | em revisão |
 
 ## PRs da equipe fora das issues
@@ -61,5 +61,5 @@ próprios, para não misturar escopo:
 |---|---|---|---|---|---|
 | Issues planejadas | 4 | 4 | 4 | 7 | **19** |
 | Issues executadas | 4 | 4 | 4 | 5 completas + 2 parciais | **19** |
-| Issues com PR aberto | 4 | 4 | 3 | 5 | **16** |
-| PRs de issue aceitos | 2 upstream + 1 fork | 0 | 0 | 0 | **3** |
+| Issues com PR aberto | 4 | 4 | 3 | 6 | **17** |
+| PRs de issue aceitos | 2 | 0 | 0 | 0 | **2** |

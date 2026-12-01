@@ -93,13 +93,13 @@ uma vez (ver [Metodologia](metodologia.md)).
 | PedrooCamilo | 1 | 0 | [#83](https://github.com/GovHub-br/gov-hub/pull/83) |
 | maaduh | 0 | 0 | — |
 | henriquecarv3 | 1 | 1 | [#35](https://github.com/GovHub-br/gov-hub/pull/35) ✅ |
-| WolffStein | 1 | 0 | [#55](https://github.com/GovHub-br/gov-hub/pull/55) |
-| CADU110 | 1 | 1 | [fork #1](https://github.com/CADU110/gov-hub/pull/1) ✅ |
+| WolffStein | 2 | 0 | [#55](https://github.com/GovHub-br/gov-hub/pull/55), [#84](https://github.com/GovHub-br/gov-hub/pull/84) |
+| CADU110 | 0 | 0 | — (o [fork #1](https://github.com/CADU110/gov-hub/pull/1), de integração interna, não entra na contagem) |
 | ArtyMend07 | 4 | 1 | [#39](https://github.com/GovHub-br/gov-hub/pull/39) ✅, [#52](https://github.com/GovHub-br/gov-hub/pull/52), [#57](https://github.com/GovHub-br/gov-hub/pull/57), [#82](https://github.com/GovHub-br/gov-hub/pull/82) |
 | johnaopedro | 0 | 0 | — |
 | gabrielfreitass1 | 1 | 0 | [fork #3](https://github.com/CADU110/gov-hub/pull/3) (fechado) |
 | frmiza | 0 | 0 | — |
-| **Total** | **22** | **5** | |
+| **Total** | **22** | **4** | |
 
 Quem abre o PR é uma pessoa do trio, mas o PR carrega o trabalho do trio
 inteiro: por isso membros com zero PRs aparecem com commits nos PRs dos
@@ -110,8 +110,8 @@ colegas (por exemplo, johnaopedro é autor de commits do [#52](https://github.co
 ```mermaid
 pie showData
     title PRs da equipe (22)
-    "Aceitos" : 5
+    "Aceitos" : 4
     "Aprovado, aguardando merge" : 1
-    "Em revisão" : 15
+    "Em revisão" : 16
     "Fechado sem merge" : 1
 ```

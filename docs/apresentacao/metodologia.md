@@ -18,6 +18,8 @@ Os números deste site foram levantados pela API do GitHub (`gh`) em
 - **Submetidos:** PRs abertos por membros da equipe no upstream
   ([GovHub-br/gov-hub](https://github.com/GovHub-br/gov-hub/pulls)) e PRs
   internos do fork ([CADU110/gov-hub](https://github.com/CADU110/gov-hub/pulls)).
+  O [fork #1](https://github.com/CADU110/gov-hub/pull/1) fica fora: foi só a integração do trio 3 na branch do
+  trio 2, e o trabalho chega ao upstream pelo [#40](https://github.com/GovHub-br/gov-hub/pull/40), que já é contado.
 - **Aceitos:** PRs com merge.
 - Contam também os PRs fora das issues ([#35](https://github.com/GovHub-br/gov-hub/pull/35), [#50](https://github.com/GovHub-br/gov-hub/pull/50), [#51](https://github.com/GovHub-br/gov-hub/pull/51), [#61](https://github.com/GovHub-br/gov-hub/pull/61)).
 
