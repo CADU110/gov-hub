@@ -5,7 +5,7 @@ Os números deste site foram levantados pela API do GitHub (`gh`) em
 
 ## Issues
 
-- Issues #15 a #33 do [GovHub-br/gov-hub](https://github.com/GovHub-br/gov-hub/issues),
+- Issues [#15](https://github.com/GovHub-br/gov-hub/issues/15) a [#33](https://github.com/GovHub-br/gov-hub/issues/33) do [GovHub-br/gov-hub](https://github.com/GovHub-br/gov-hub/issues),
   com a distribuição por trio combinada pela equipe.
 - "Executada" significa que a DAG da entidade existe numa branch da equipe,
   com teste. "Parcial" significa que falta parte do critério de aceite da
@@ -19,7 +19,7 @@ Os números deste site foram levantados pela API do GitHub (`gh`) em
   ([GovHub-br/gov-hub](https://github.com/GovHub-br/gov-hub/pulls)) e PRs
   internos do fork ([CADU110/gov-hub](https://github.com/CADU110/gov-hub/pulls)).
 - **Aceitos:** PRs com merge.
-- Contam também os PRs fora das issues (#35, #50, #51, #61).
+- Contam também os PRs fora das issues ([#35](https://github.com/GovHub-br/gov-hub/pull/35), [#50](https://github.com/GovHub-br/gov-hub/pull/50), [#51](https://github.com/GovHub-br/gov-hub/pull/51), [#61](https://github.com/GovHub-br/gov-hub/pull/61)).
 
 ## Commits
 

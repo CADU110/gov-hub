@@ -1,7 +1,9 @@
-site_name: Gov Hub BR — Ingestão do Contratos.gov.br
+site_name: GCES — Contribuição no Gov Hub BR
 site_description: >-
-  Apresentação do trabalho da equipe no Gov Hub BR: a ingestão da API do
-  Contratos.gov.br, sprint a sprint, com issues, PRs, commits e decisões.
+  Trabalho da equipe na disciplina de Gerência de Configuração e Evolução de
+  Software (GCES): contribuição ao projeto open source Gov Hub BR com a
+  ingestão da API do Contratos.gov.br, sprint a sprint, com issues, PRs,
+  commits e decisões.
 repo_url: https://github.com/GovHub-br/gov-hub
 repo_name: GovHub-br/gov-hub
 edit_uri: ""
@@ -10,6 +12,8 @@ docs_dir: docs
 theme:
   name: material
   language: pt-BR
+  logo: assets/favicon.png
+  favicon: assets/favicon-govhub.png
   features:
     - navigation.tabs
     - navigation.sections
@@ -20,15 +24,15 @@ theme:
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: green
-      accent: amber
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-night
         name: Modo escuro
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: green
-      accent: amber
+      primary: custom
+      accent: custom
       toggle:
         icon: material/weather-sunny
         name: Modo claro
@@ -52,6 +56,16 @@ markdown_extensions:
 plugins:
   - search:
       lang: pt
+
+# Identidade visual do Gov Hub (cores e fonte de https://gov-hub.io).
+extra_css:
+  - stylesheets/diagramas.css
+  - stylesheets/quadro.css
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/diagramas.js
+  - javascripts/quadro.js
 
 nav:
   - Início: index.md

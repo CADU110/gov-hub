@@ -1,10 +1,10 @@
 # Ingestão do Contratos.gov.br — decisões operacionais
 
-Registro das decisões que a fundação da ingestão (issue #15) precisa fixar antes
+Registro das decisões que a fundação da ingestão (issue [#15](https://github.com/GovHub-br/gov-hub/issues/15)) precisa fixar antes
 da primeira DAG, e da medição que as fundamenta. Não é um ADR: aqui não se
 decide arquitetura, decide-se **como operar** a ingestão de um sistema dentro da
 arquitetura que os ADRs já definiram. O que está aqui é o que as issues filhas
-(#16 a #33) consomem como dado de entrada.
+([#16](https://github.com/GovHub-br/gov-hub/issues/16) a [#33](https://github.com/GovHub-br/gov-hub/issues/33)) consomem como dado de entrada.
 
 Levantamento e medições feitos em **2026-09-21**, contra a API de produção.
 
@@ -44,7 +44,7 @@ maior parte do volume.
 
 ### Decisão: concorrência 4
 
-`max_active_tis_per_dag=4` nas DAGs que varrem por UG (#18, #19), mesmo valor já
+`max_active_tis_per_dag=4` nas DAGs que varrem por UG ([#18](https://github.com/GovHub-br/gov-hub/issues/18), [#19](https://github.com/GovHub-br/gov-hub/issues/19)), mesmo valor já
 usado nas DAGs do `compras_gov` contra a API pública. Extrapolando 0,95 UG/s, a
 varredura completa das 3.781 UGs fica em **cerca de 1h10**, contra as 3h do
 sequencial.
@@ -67,7 +67,7 @@ transformação:
 | `orgao_contratante_ingest_dag` | diária | 22:10 |
 | `contrato_ativo_ingest_dag` | semanal (sáb) | 08:00 |
 | `contrato_inativo_ingest_dag` | semanal (sáb) | 10:00 |
-| sub-recursos (`contrato_*`) | semanal (sáb) | a partir das 12:00, escalonados de 30 em 30 min, na ordem das fases da issue #15 |
+| sub-recursos (`contrato_*`) | semanal (sáb) | a partir das 12:00, escalonados de 30 em 30 min, na ordem das fases da issue [#15](https://github.com/GovHub-br/gov-hub/issues/15) |
 
 As enumerações são diárias porque são baratas (uma chamada cada, poucos KB) e é
 delas que sai a lista de UGs da varredura. Os cabeçalhos e os sub-recursos são
@@ -88,7 +88,7 @@ lista de códigos de órgão:
 ["46000"]
 ```
 
-As DAGs de sub-recurso (#20 a #33) leem essa Variable, filtram na raw os
+As DAGs de sub-recurso ([#20](https://github.com/GovHub-br/gov-hub/issues/20) a [#33](https://github.com/GovHub-br/gov-hub/issues/33)) leem essa Variable, filtram na raw os
 contratos cujas UGs pertencem a esses órgãos e só detalham esses. O default é o
 MGI, único órgão consumidor hoje.
 
@@ -99,7 +99,7 @@ grande, vale medir quantos contratos ele tem (`contrato_ativo` já na raw) e
 estimar: uma chamada por contrato por sub-recurso.
 
 O resolvedor dessa Variable não foi escrito na fundação: ele entra com a primeira
-DAG que precisa dele (#18/#19), para não versionar código que nada chama.
+DAG que precisa dele ([#18](https://github.com/GovHub-br/gov-hub/issues/18)/[#19](https://github.com/GovHub-br/gov-hub/issues/19)), para não versionar código que nada chama.
 
 ### Sobre o código do MGI: 46000, não 48000
 

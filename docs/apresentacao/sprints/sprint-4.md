@@ -21,7 +21,7 @@ PRs aceitos: 0**.
 
 ## O que cada trio entregou
 
-### Trio 1 — #32 `contrato_ocorrencia` e #33 `contrato_domicilio_bancario`
+### Trio 1 — [#32](https://github.com/GovHub-br/gov-hub/issues/32) `contrato_ocorrencia` e [#33](https://github.com/GovHub-br/gov-hub/issues/33) `contrato_domicilio_bancario`
 
 - Ocorrências em 16/11 e domicílio bancário em 17/11, com testes e as
   limitações documentadas. PRs [#78](https://github.com/GovHub-br/gov-hub/pull/78)
@@ -32,7 +32,7 @@ PRs aceitos: 0**.
   conflitos com a `main` e como resolvê-los (ver
   [Organização](../organizacao.md)).
 
-### Trio 2 — #28 `contrato_responsavel` e #29 `contrato_preposto`
+### Trio 2 — [#28](https://github.com/GovHub-br/gov-hub/issues/28) `contrato_responsavel` e [#29](https://github.com/GovHub-br/gov-hub/issues/29) `contrato_preposto`
 
 - Prepostos em 23/11, PR [#80](https://github.com/GovHub-br/gov-hub/pull/80)
   em 24/11.
@@ -40,7 +40,7 @@ PRs aceitos: 0**.
   registradas em 30/11; PR [#83](https://github.com/GovHub-br/gov-hub/pull/83)
   em 30/11.
 
-### Trio 3 — #27 `contrato_arquivo` e #30 `contrato_terceirizado`
+### Trio 3 — [#27](https://github.com/GovHub-br/gov-hub/issues/27) `contrato_arquivo` e [#30](https://github.com/GovHub-br/gov-hub/issues/30) `contrato_terceirizado`
 
 - **Arquivos:** testes em 16 e 23/11, DAG em 23/11, validação automatizada
   contra a API e reexecução no warehouse em 25/11. A estrutura do payload foi
@@ -53,10 +53,10 @@ PRs aceitos: 0**.
   dado pessoal que ninguém conferiu contra a fonte.
 - **Por que "parcial" e sem PR:** a medição contra a API, critério das duas
   issues, não pôde ser feita com a API fora do ar para a rede de
-  desenvolvimento; e as branches saem da de cronograma (#24), que por sua vez
-  espera o #55. A ordem de entrada ficou registrada nas notas da branch.
+  desenvolvimento; e as branches saem da de cronograma ([#24](https://github.com/GovHub-br/gov-hub/issues/24)), que por sua vez
+  espera o [#55](https://github.com/GovHub-br/gov-hub/pull/55). A ordem de entrada ficou registrada nas notas da branch.
 
-### Trio 4 — #31 `contrato_despesa_acessoria`
+### Trio 4 — [#31](https://github.com/GovHub-br/gov-hub/issues/31) `contrato_despesa_acessoria`
 
 - DAG e descrição no catálogo em 25/11, a partir do código-fonte da API (a
   entidade veio vazia nas amostras). PR

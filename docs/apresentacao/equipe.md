@@ -4,10 +4,10 @@
 
 | Trio | Membros | Issues |
 |---|---|---|
-| Trio 1 | FelipeFreire-gf, leozinlima, MateuSansete | #15, #19, #25, #32, #33 |
-| Trio 2 | jsalless, PedrooCamilo, maaduh | #16, #20, #23, #28, #29 |
-| Trio 3 | henriquecarv3, WolffStein, CADU110 | #18, #21, #24, #27, #30 |
-| Trio 4 | ArtyMend07, johnaopedro, gabrielfreitass1, frmiza | #17, #22, #26, #31 |
+| Trio 1 | FelipeFreire-gf, leozinlima, MateuSansete | [#15](https://github.com/GovHub-br/gov-hub/issues/15), [#19](https://github.com/GovHub-br/gov-hub/issues/19), [#25](https://github.com/GovHub-br/gov-hub/issues/25), [#32](https://github.com/GovHub-br/gov-hub/issues/32), [#33](https://github.com/GovHub-br/gov-hub/issues/33) |
+| Trio 2 | jsalless, PedrooCamilo, maaduh | [#16](https://github.com/GovHub-br/gov-hub/issues/16), [#20](https://github.com/GovHub-br/gov-hub/issues/20), [#23](https://github.com/GovHub-br/gov-hub/issues/23), [#28](https://github.com/GovHub-br/gov-hub/issues/28), [#29](https://github.com/GovHub-br/gov-hub/issues/29) |
+| Trio 3 | henriquecarv3, WolffStein, CADU110 | [#18](https://github.com/GovHub-br/gov-hub/issues/18), [#21](https://github.com/GovHub-br/gov-hub/issues/21), [#24](https://github.com/GovHub-br/gov-hub/issues/24), [#27](https://github.com/GovHub-br/gov-hub/issues/27), [#30](https://github.com/GovHub-br/gov-hub/issues/30) |
+| Trio 4 | ArtyMend07, johnaopedro, gabrielfreitass1, frmiza | [#17](https://github.com/GovHub-br/gov-hub/issues/17), [#22](https://github.com/GovHub-br/gov-hub/issues/22), [#26](https://github.com/GovHub-br/gov-hub/issues/26), [#31](https://github.com/GovHub-br/gov-hub/issues/31) |
 
 !!! note "Como a composição foi levantada"
     A divisão de issues por trio é a combinada pela equipe. CADU110, membro
@@ -22,12 +22,12 @@ grupo**. Nenhuma issue do épico foi atribuída a uma pessoa sozinha.
 | Membro | Trio | Issues em grupo (trio) | Issues individuais | PRs fora de issue |
 |---|---|---|---|---|
 | FelipeFreire-gf | 1 | 5 | 0 | — |
-| leozinlima | 1 | 5 | 0 | #50, #51, #61 (em par com o trio) |
+| leozinlima | 1 | 5 | 0 | [#50](https://github.com/GovHub-br/gov-hub/pull/50), [#51](https://github.com/GovHub-br/gov-hub/pull/51), [#61](https://github.com/GovHub-br/gov-hub/pull/61) (em par com o trio) |
 | MateuSansete | 1 | 5 | 0 | — |
 | jsalless | 2 | 5 | 0 | — |
 | PedrooCamilo | 2 | 5 | 0 | — |
 | maaduh | 2 | 5 | 0 | — |
-| henriquecarv3 | 3 | 5 | 0 | #35 (individual) |
+| henriquecarv3 | 3 | 5 | 0 | [#35](https://github.com/GovHub-br/gov-hub/pull/35) (individual) |
 | WolffStein | 3 | 5 | 0 | — |
 | CADU110 | 3 | 5 | 0 | — |
 | ArtyMend07 | 4 | 4 | 0 | — |
@@ -86,24 +86,24 @@ uma vez (ver [Metodologia](metodologia.md)).
 
 | Membro | Submetidos | Aceitos | PRs |
 |---|---|---|---|
-| FelipeFreire-gf | 2 | 1 | #38 ✅, #49 (aprovado) |
-| leozinlima | 6 | 1 | #50, #51, #60, #61 ✅, #62, fork #2 |
-| MateuSansete | 2 | 0 | #78, #79 |
-| jsalless | 3 | 0 | #40, #58, #80 |
-| PedrooCamilo | 1 | 0 | #83 |
+| FelipeFreire-gf | 2 | 1 | [#38](https://github.com/GovHub-br/gov-hub/pull/38) ✅, [#49](https://github.com/GovHub-br/gov-hub/pull/49) (aprovado) |
+| leozinlima | 6 | 1 | [#50](https://github.com/GovHub-br/gov-hub/pull/50), [#51](https://github.com/GovHub-br/gov-hub/pull/51), [#60](https://github.com/GovHub-br/gov-hub/pull/60), [#61](https://github.com/GovHub-br/gov-hub/pull/61) ✅, [#62](https://github.com/GovHub-br/gov-hub/pull/62), [fork #2](https://github.com/CADU110/gov-hub/pull/2) |
+| MateuSansete | 2 | 0 | [#78](https://github.com/GovHub-br/gov-hub/pull/78), [#79](https://github.com/GovHub-br/gov-hub/pull/79) |
+| jsalless | 3 | 0 | [#40](https://github.com/GovHub-br/gov-hub/pull/40), [#58](https://github.com/GovHub-br/gov-hub/pull/58), [#80](https://github.com/GovHub-br/gov-hub/pull/80) |
+| PedrooCamilo | 1 | 0 | [#83](https://github.com/GovHub-br/gov-hub/pull/83) |
 | maaduh | 0 | 0 | — |
-| henriquecarv3 | 1 | 1 | #35 ✅ |
-| WolffStein | 1 | 0 | #55 |
-| CADU110 | 1 | 1 | fork #1 ✅ |
-| ArtyMend07 | 4 | 1 | #39 ✅, #52, #57, #82 |
+| henriquecarv3 | 1 | 1 | [#35](https://github.com/GovHub-br/gov-hub/pull/35) ✅ |
+| WolffStein | 1 | 0 | [#55](https://github.com/GovHub-br/gov-hub/pull/55) |
+| CADU110 | 1 | 1 | [fork #1](https://github.com/CADU110/gov-hub/pull/1) ✅ |
+| ArtyMend07 | 4 | 1 | [#39](https://github.com/GovHub-br/gov-hub/pull/39) ✅, [#52](https://github.com/GovHub-br/gov-hub/pull/52), [#57](https://github.com/GovHub-br/gov-hub/pull/57), [#82](https://github.com/GovHub-br/gov-hub/pull/82) |
 | johnaopedro | 0 | 0 | — |
-| gabrielfreitass1 | 1 | 0 | fork #3 (fechado) |
+| gabrielfreitass1 | 1 | 0 | [fork #3](https://github.com/CADU110/gov-hub/pull/3) (fechado) |
 | frmiza | 0 | 0 | — |
 | **Total** | **22** | **5** | |
 
 Quem abre o PR é uma pessoa do trio, mas o PR carrega o trabalho do trio
 inteiro: por isso membros com zero PRs aparecem com commits nos PRs dos
-colegas (por exemplo, johnaopedro é autor de commits do #52 e do #57).
+colegas (por exemplo, johnaopedro é autor de commits do [#52](https://github.com/GovHub-br/gov-hub/pull/52) e do [#57](https://github.com/GovHub-br/gov-hub/pull/57)).
 
 ## PRs por situação
 

@@ -33,7 +33,7 @@ Antes do nosso trabalho, o Gov Hub ingeria um único sistema estruturante, o
 dos contratos que nascem dessas compras: vigência, aditivos, empenhos,
 faturas, fiscais e prepostos.
 
-A API pública do Contratos.gov.br tem 20 endpoints abertos. A issue #15 os
+A API pública do Contratos.gov.br tem 20 endpoints abertos. A issue [#15](https://github.com/GovHub-br/gov-hub/issues/15) os
 dividiu em 18 entidades, cada uma com a sua issue e a sua DAG:
 
 ```mermaid
@@ -47,6 +47,12 @@ flowchart LR
     I --> S
     S --> R[("zona raw<br/>contratos_gov.*")]
     R --> B["Bronze / Silver (dbt)"]
+    click F "https://github.com/GovHub-br/gov-hub/issues/15" _blank
+    click U "https://github.com/GovHub-br/gov-hub/issues/16" _blank
+    click O "https://github.com/GovHub-br/gov-hub/issues/17" _blank
+    click A "https://github.com/GovHub-br/gov-hub/issues/18" _blank
+    click I "https://github.com/GovHub-br/gov-hub/issues/19" _blank
+    click S "https://github.com/GovHub-br/gov-hub/issues?q=is%3Aissue+contrato_" _blank
 ```
 
 | Fase | Entidades | Como a DAG lê a API |

@@ -8,14 +8,14 @@ o que decidimos, por quê e onde isso aparece no repositório.
 **Decisão:** dividir a equipe em quatro trios e dar a cada trio uma issue por
 sprint (duas na sprint 4, quando sobraram mais entidades que trios).
 
-**Por quê:** o épico (#15) já vinha quebrado em uma issue por entidade da
+**Por quê:** o épico ([#15](https://github.com/GovHub-br/gov-hub/issues/15)) já vinha quebrado em uma issue por entidade da
 API, e cada entidade é uma DAG independente, com teste, catálogo e medição
 próprios. Uma entidade por trio dá a cada grupo uma entrega completa, de
 ponta a ponta, sem dois grupos editando a mesma DAG.
 
 ## 2. Uma issue de fundação antes de todas as outras
 
-**Decisão:** na sprint 1, o trio 1 ficou com a #15 (fundação) com prazo até o
+**Decisão:** na sprint 1, o trio 1 ficou com a [#15](https://github.com/GovHub-br/gov-hub/issues/15) (fundação) com prazo até o
 dia 20, antes das demais.
 
 **Por quê:** todas as DAGs precisam das mesmas respostas: com que
@@ -26,13 +26,13 @@ as consomem como dado de entrada, em vez de cada trio decidir de novo.
 
 ## 3. Sequenciar os trios pela dependência entre as DAGs
 
-**Decisão:** na sprint 1, o trio 3 (#18, contratos ativos) só começou quando o
-trio 2 terminou a #16 (unidades gestoras), com entrega combinada para o dia
+**Decisão:** na sprint 1, o trio 3 ([#18](https://github.com/GovHub-br/gov-hub/issues/18), contratos ativos) só começou quando o
+trio 2 terminou a [#16](https://github.com/GovHub-br/gov-hub/issues/16) (unidades gestoras), com entrega combinada para o dia
 24. O trabalho do trio 3 foi integrado na branch do trio 2 por um PR interno
 do fork ([fork #1](https://github.com/CADU110/gov-hub/pull/1)).
 
 **Por quê:** a DAG de contratos varre UG por UG, e a lista de UGs sai da raw
-de `unidade_contratante`. Sem ela, a #18 não tem como rodar nem ser testada.
+de `unidade_contratante`. Sem ela, a [#18](https://github.com/GovHub-br/gov-hub/issues/18) não tem como rodar nem ser testada.
 
 ## 4. Trabalhar no fork, abrir PR no upstream
 
@@ -42,7 +42,7 @@ PR contra [GovHub-br/gov-hub](https://github.com/GovHub-br/gov-hub).
 
 **Por quê:** o repositório da organização é compartilhado com outros times e
 tem revisão por domínio (CODEOWNERS e labels `team:*`). O fork dá à equipe um
-lugar para integrar o trabalho entre trios, como no fork #1, sem depender da
+lugar para integrar o trabalho entre trios, como no [fork #1](https://github.com/CADU110/gov-hub/pull/1), sem depender da
 revisão do upstream a cada passo.
 
 ## 5. Pareamento registrado nos commits
@@ -58,9 +58,9 @@ membro está em [Equipe e métricas](equipe.md).
 
 **Decisão:** as branches dos sub-recursos saem uma da outra, não da `main`, e
 os PRs entram numa ordem combinada:
-`#40 → #49 → #62 → #51 → #60`, e em paralelo `#52 → #57`. Para os
-sub-recursos do trio 3: inativo (#19), empenho (#22), item (#21), cronograma
-(#24), arquivos (#27).
+[#40](https://github.com/GovHub-br/gov-hub/pull/40) → [#49](https://github.com/GovHub-br/gov-hub/pull/49) → [#62](https://github.com/GovHub-br/gov-hub/pull/62) → [#51](https://github.com/GovHub-br/gov-hub/pull/51) → [#60](https://github.com/GovHub-br/gov-hub/pull/60), e em paralelo [#52](https://github.com/GovHub-br/gov-hub/pull/52) → [#57](https://github.com/GovHub-br/gov-hub/pull/57). Para os
+sub-recursos do trio 3: inativo ([#19](https://github.com/GovHub-br/gov-hub/issues/19)), empenho ([#22](https://github.com/GovHub-br/gov-hub/issues/22)), item ([#21](https://github.com/GovHub-br/gov-hub/issues/21)), cronograma
+([#24](https://github.com/GovHub-br/gov-hub/issues/24)), arquivos ([#27](https://github.com/GovHub-br/gov-hub/issues/27)).
 
 **Por quê:** os sub-recursos reutilizam o que a DAG anterior criou (o helper
 de escopo nasceu com empenhos, a validação de `contrato_id` com itens).
@@ -76,10 +76,10 @@ branch de arquivos.
 **Decisão:** membros de um trio revisam os PRs dos outros antes da revisão do
 upstream, conferindo conflitos com a `main` e propondo a resolução.
 
-**Exemplo:** em 24/11, MateuSansete (trio 1) verificou os PRs #52, #55 e #57
+**Exemplo:** em 24/11, MateuSansete (trio 1) verificou os PRs [#52](https://github.com/GovHub-br/gov-hub/pull/52), [#55](https://github.com/GovHub-br/gov-hub/pull/55) e [#57](https://github.com/GovHub-br/gov-hub/pull/57)
 contra a `main` atual, listou cada conflito e a forma de resolver; os autores
 resolveram, e a conferência foi refeita em 26/11. leozinlima (trio 1)
-simulou os merges e publicou a ordem sem conflito no #49 e no #52.
+simulou os merges e publicou a ordem sem conflito no [#49](https://github.com/GovHub-br/gov-hub/pull/49) e no [#52](https://github.com/GovHub-br/gov-hub/pull/52).
 
 ## 8. Correções do framework em PR próprio
 

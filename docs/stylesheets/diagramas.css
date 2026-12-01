@@ -1,0 +1,75 @@
+/* Moldura de leitura dos diagramas Mermaid: barra de controles e área rolável. */
+
+.diagrama {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+  margin: 1.2em 0;
+  background-color: var(--md-default-bg-color);
+}
+
+.diagrama__barra {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  padding: 0.25rem 0.4rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.diagrama__botao {
+  cursor: pointer;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.15rem;
+  background-color: transparent;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+  line-height: 1;
+  padding: 0.25rem 0.45rem;
+}
+
+.diagrama__botao:hover {
+  background-color: var(--md-accent-fg-color--transparent);
+  color: var(--md-accent-fg-color);
+}
+
+.diagrama__nivel {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+  min-width: 3.2em;
+  text-align: center;
+}
+
+.diagrama__area {
+  overflow: auto;
+  padding: 0.4rem;
+  max-height: 85vh;
+}
+
+.diagrama__palco {
+  position: relative;
+}
+
+/* O hospedeiro do diagrama recebe a escala; o palco reserva o espaço. */
+.diagrama__area .mermaid {
+  display: block;
+  margin: 0;
+}
+
+.diagrama--cheia {
+  background-color: var(--md-default-bg-color);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.diagrama--cheia .diagrama__area {
+  flex: 1;
+  max-height: none;
+}
+
+@media print {
+  .diagrama__barra { display: none; }
+  .diagrama__area { overflow: visible; max-height: none; }
+}

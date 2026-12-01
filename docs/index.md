@@ -1,16 +1,23 @@
-# Ingestão do Contratos.gov.br no Gov Hub BR
+# GCES: contribuição open source no Gov Hub BR
 
-Este site apresenta o trabalho da nossa equipe no **Gov Hub BR**, o
-data-framework compartilhado para pipelines de dados públicos brasileiros.
-Ao longo de quatro sprints, levamos para o framework um sistema estruturante
-novo, o **Contratos.gov.br**: cada entidade da API aberta virou uma DAG do
-Airflow que grava na zona raw, pronta para as camadas Bronze e Silver do dbt.
+Este site apresenta o trabalho da nossa equipe na disciplina de **Gerência de
+Configuração e Evolução de Software (GCES)**. A proposta da disciplina é
+colaborar com um projeto open source real, e o projeto que escolhemos é o
+**[Gov Hub BR](https://gov-hub.io)**: um data-framework aberto e compartilhado
+para pipelines de dados públicos brasileiros.
+
+Como colaboradores externos, seguimos o fluxo do projeto: issues abertas pelos
+mantenedores, fork, pull requests revisados no repositório da organização e as
+regras de CI e de contribuição do Gov Hub. Ao longo de quatro sprints, levamos
+para o framework um sistema estruturante novo, o **Contratos.gov.br**: cada
+entidade da API aberta virou uma DAG do Airflow que grava na zona raw, pronta
+para as camadas Bronze e Silver do dbt.
 
 O trabalho acontece no fork
 [CADU110/gov-hub](https://github.com/CADU110/gov-hub), e os pull requests
 são abertos contra o repositório da organização,
 [GovHub-br/gov-hub](https://github.com/GovHub-br/gov-hub). As issues são as
-#15 a #33 do upstream, acompanhadas no
+[#15](https://github.com/GovHub-br/gov-hub/issues/15) a [#33](https://github.com/GovHub-br/gov-hub/issues/33) do upstream, acompanhadas no
 [quadro do projeto](https://github.com/orgs/GovHub-br/projects/4/views/11).
 
 ## Em números
@@ -18,12 +25,12 @@ são abertos contra o repositório da organização,
 | | Total |
 |---|---|
 | Sprints | 4 |
-| Issues planejadas para a equipe | 19 (#15 a #33) |
+| Issues planejadas para a equipe | 19 ([#15](https://github.com/GovHub-br/gov-hub/issues/15) a [#33](https://github.com/GovHub-br/gov-hub/issues/33)) |
 | Issues com implementação entregue | 19 de 19 (16 com PR aberto, 3 em branch aguardando a ordem de merge) |
-| Issues fechadas no GitHub | 1 (#17) — as demais fecham quando o PR entrar na `main` do upstream |
+| Issues fechadas no GitHub | 1 ([#17](https://github.com/GovHub-br/gov-hub/issues/17)) — as demais fecham quando o PR entrar na `main` do upstream |
 | PRs submetidos | 22 (19 no upstream, 3 internos ao fork) |
 | PRs aceitos (merge) | 5 (4 no upstream, 1 interno ao fork) |
-| PRs aprovados aguardando merge | 1 (#49) |
+| PRs aprovados aguardando merge | 1 ([#49](https://github.com/GovHub-br/gov-hub/pull/49)) |
 | Commits da equipe (sem merges, deduplicados) | 72 |
 | Commits feitos em par (com `Co-authored-by`) | 42 de 72 (58%) |
 | DAGs de ingestão novas | 18 entidades do `contratos_gov` |

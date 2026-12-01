@@ -8,7 +8,7 @@ volume de chamadas.
 
 | Trio | Issue | Executada? | PR | Situação |
 |---|---|---|---|---|
-| 1 | [#19](https://github.com/GovHub-br/gov-hub/issues/19) `contrato_inativo` | sim | [#49](https://github.com/GovHub-br/gov-hub/pull/49) | **aprovado**, aguarda o merge do #40 |
+| 1 | [#19](https://github.com/GovHub-br/gov-hub/issues/19) `contrato_inativo` | sim | [#49](https://github.com/GovHub-br/gov-hub/pull/49) | **aprovado**, aguarda o merge do [#40](https://github.com/GovHub-br/gov-hub/pull/40) |
 | 2 | [#20](https://github.com/GovHub-br/gov-hub/issues/20) `contrato_historico` | sim | [#62](https://github.com/GovHub-br/gov-hub/pull/62) | em revisão |
 | 3 | [#21](https://github.com/GovHub-br/gov-hub/issues/21) `contrato_item` | sim | [#55](https://github.com/GovHub-br/gov-hub/pull/55) | em revisão |
 | 4 | [#22](https://github.com/GovHub-br/gov-hub/issues/22) `contrato_empenho` | sim | [#52](https://github.com/GovHub-br/gov-hub/pull/52) | em revisão |
@@ -18,7 +18,7 @@ volume de chamadas.
 
 ## O que cada trio entregou
 
-### Trio 1 — #19 `contrato_inativo`
+### Trio 1 — [#19](https://github.com/GovHub-br/gov-hub/issues/19) `contrato_inativo`
 
 - DAG em 07/10, PR [#49](https://github.com/GovHub-br/gov-hub/pull/49) em
   08/10, aprovado na revisão do upstream.
@@ -30,13 +30,13 @@ volume de chamadas.
 - Foi na conversa deste PR que a equipe combinou com o revisor a **ordem de
   merge** da cadeia inteira (ver [Organização](../organizacao.md)).
 
-### Trio 2 — #20 `contrato_historico`
+### Trio 2 — [#20](https://github.com/GovHub-br/gov-hub/issues/20) `contrato_historico`
 
 - DAG em 13/10. O PR [#62](https://github.com/GovHub-br/gov-hub/pull/62) foi
   aberto em 28/10, junto com o ajuste que passou a exigir só a tag de sistema
   nas DAGs da pasta.
 
-### Trio 3 — #21 `contrato_item`
+### Trio 3 — [#21](https://github.com/GovHub-br/gov-hub/issues/21) `contrato_item`
 
 - Teste que fixa o contrato da DAG em 09/10, DAG em 12/10 e, no mesmo dia, a
   correção que passou a **conferir** o `contrato_id` do payload em vez de
@@ -44,7 +44,7 @@ volume de chamadas.
   18/10.
 - Medição em 50 contratos: 147 itens, nenhum `id` repetido entre contratos.
 
-### Trio 4 — #22 `contrato_empenho`
+### Trio 4 — [#22](https://github.com/GovHub-br/gov-hub/issues/22) `contrato_empenho`
 
 - DAG e PR [#52](https://github.com/GovHub-br/gov-hub/pull/52) em 08/10.
 - Primeiro sub-recurso, por isso criou o helper

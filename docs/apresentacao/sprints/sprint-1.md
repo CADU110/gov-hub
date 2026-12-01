@@ -18,7 +18,7 @@ cabeçalhos de contratos ativos.
 
 ## O que cada trio entregou
 
-### Trio 1 — #15 fundação
+### Trio 1 — [#15](https://github.com/GovHub-br/gov-hub/issues/15) fundação
 
 - PR [#38](https://github.com/GovHub-br/gov-hub/pull/38), aberto em 21/09 e
   aceito em 28/09 (+1.365 linhas, 16 arquivos).
@@ -30,24 +30,24 @@ cabeçalhos de contratos ativos.
   escopo de detalhamento por órgão. Ver as
   [notas da ingestão](../../notas/contratos-gov-ingestao.md).
 
-### Trio 2 — #16 `unidade_contratante`
+### Trio 2 — [#16](https://github.com/GovHub-br/gov-hub/issues/16) `unidade_contratante`
 
 - Primeiro commit em 23/09 (carga completa de unidades), ajuste de domínio e
   agendamento em 24/09, dentro do prazo combinado.
 - PR [#40](https://github.com/GovHub-br/gov-hub/pull/40) aberto em 01/10.
-  Ele é a base da cadeia: o #49 e os sub-recursos dependem da raw de
+  Ele é a base da cadeia: o [#49](https://github.com/GovHub-br/gov-hub/pull/49) e os sub-recursos dependem da raw de
   `unidade_contratante`, por isso a ordem de merge combinada começa por ele.
 
-### Trio 3 — #18 `contrato_ativo`
+### Trio 3 — [#18](https://github.com/GovHub-br/gov-hub/issues/18) `contrato_ativo`
 
 - Começou depois do trio 2, como combinado: o teste que fixa o contrato da
   DAG entrou em 24/09, a DAG em 25/09 e o alerta de "UG que tinha contrato e
   voltou vazia" em 29/09.
 - Como depende da raw de `unidade_contratante`, foi integrado na branch do
   trio 2 pelo PR interno [fork #1](https://github.com/CADU110/gov-hub/pull/1)
-  (aceito em 01/10) e chega ao upstream dentro do #40.
+  (aceito em 01/10) e chega ao upstream dentro do [#40](https://github.com/GovHub-br/gov-hub/pull/40).
 
-### Trio 4 — #17 `orgao_contratante`
+### Trio 4 — [#17](https://github.com/GovHub-br/gov-hub/issues/17) `orgao_contratante`
 
 - PR [#39](https://github.com/GovHub-br/gov-hub/pull/39), aberto em 23/09 e
   aceito em 28/09 (+1.525 linhas, 16 arquivos). Primeira issue da equipe
