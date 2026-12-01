@@ -170,9 +170,9 @@ sources:
       - name: contrato_terceirizado
         identifier: raw_contrato_terceirizado
         description: >
-            Trabalhadores terceirizados alocados no contrato. Entidade de dado pessoal
-            por natureza, ainda que tenha vindo vazia em toda a amostra. Granularidade:
-            uma linha por trabalhador terceirizado alocado em um contrato.
+            Trabalhadores terceirizados alocados no contrato. Entidade de dado pessoal:
+            nome, CPF mascarado, função, salário e benefícios. Granularidade: uma linha
+            por trabalhador terceirizado alocado em um contrato.
         meta:
           classificacao: pessoal
           dag_ingestao: contrato_terceirizado_ingest_dag

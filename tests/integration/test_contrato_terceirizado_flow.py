@@ -7,7 +7,9 @@ Roda com `make test-integration` e fica fora do CI. Duas partes:
 - API Contratos.gov.br: faz skip quando a conexão falha (há rede em que a API a
   recusa) e quando a amostra vem vazia, porque `[]` não confirma estrutura
   nenhuma. Os contratos saem de CONTRATOS_GOV_AMOSTRA (ids separados por
-  vírgula): para validar a entidade, informe contratos com mão de obra alocada.
+  vírgula). O padrão é da UG 110161, a primeira com terceirizados na medição
+  de 2026-12-01: 122771 e 4862 têm mão de obra alocada, e 139826 vem `[]`,
+  para que a amostra cubra também o contrato vazio.
 
 Nenhuma mensagem de falha imprime o payload, que tem nome e CPF.
 """
@@ -37,7 +39,7 @@ DAG_FILE = RAIZ / "airflow/dags/data_ingest/contratos_gov" / f"{DAG_ID}.py"
 TABELA = "raw_contrato_terceirizado"
 
 URL = "https://contratos.comprasnet.gov.br/api/contrato/{}/terceirizados"
-AMOSTRA = os.getenv("CONTRATOS_GOV_AMOSTRA", "2289,167433").split(",")
+AMOSTRA = os.getenv("CONTRATOS_GOV_AMOSTRA", "122771,4862,139826").split(",")
 
 # Contratoterceirizado::terceirizadoAPI (gitlab.com/comprasnet/contratos).
 CAMPOS = {

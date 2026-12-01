@@ -264,7 +264,7 @@ entidades:
   contrato_terceirizado:
     descricao: >-
       Trabalhadores terceirizados alocados no contrato. Entidade de dado
-      pessoal por natureza, ainda que tenha vindo vazia em toda a amostra.
+      pessoal: nome, CPF mascarado, função, salário e benefícios.
     granularidade: uma linha por trabalhador terceirizado alocado em um contrato
     dominio: contratacoes
     dag: contrato_terceirizado_ingest_dag
@@ -272,9 +272,9 @@ entidades:
     chave_primaria: [id]
     classificacao: pessoal
     chaves: []
-    # Fase 4: veio vazia em toda a amostra do levantamento, então a estrutura
-    # real não foi observada e a chave primária [id] é hipótese, pelo padrão dos
-    # demais sub-recursos. Confirmar ao implementar a DAG.
+    # Fase 4: veio vazia no levantamento; a estrutura e a chave [id] foram
+    # confirmadas contra a API em 2026-12-01 (1430 linhas, 1430 id distintos,
+    # nenhum em mais de um contrato, UG 110161).
 
   contrato_despesa_acessoria:
     descricao: >-
@@ -286,7 +286,7 @@ entidades:
     chave_primaria: [id]
     classificacao: publico
     chaves: []
-    # Fase 4: mesma ressalva de contrato_terceirizado — estrutura não observada.
+    # Fase 4: veio vazia no levantamento — estrutura não observada e [id] é hipótese.
 
   contrato_ocorrencia:
     descricao: >-
@@ -298,7 +298,7 @@ entidades:
     chave_primaria: [id]
     classificacao: publico
     chaves: []
-    # Fase 4: mesma ressalva de contrato_terceirizado — estrutura não observada.
+    # Fase 4: veio vazia no levantamento — estrutura não observada e [id] é hipótese.
 
   contrato_domicilio_bancario:
     descricao: >-
@@ -310,6 +310,6 @@ entidades:
     chave_primaria: [id]
     classificacao: publico
     chaves: []
-    # Fase 4: mesma ressalva de contrato_terceirizado — estrutura não observada.
+    # Fase 4: veio vazia no levantamento — estrutura não observada e [id] é hipótese.
     # É também o único recurso que responde 404 {"error"} em vez de 200 [] quando
     # não há dado; cliente_contratos_gov traduz esse 404 para lista vazia.

@@ -9,21 +9,22 @@ rodar antes. Uma chamada por contrato é inevitável; expandir uma task por ID
 excederia o core.max_map_length, então o Airflow expande apenas blocos
 (ADR-0021).
 
-Dado pessoal (issue #30): cada linha é um trabalhador, com nome e CPF mascarado
-em `usuario`, salário e benefícios. O catálogo classifica a entidade como
+Dado pessoal (issue #30): cada linha é um trabalhador, com CPF mascarado e nome
+em `usuario` (`***NNNNNNNN** - NOME`), salário e benefícios. O catálogo classifica a entidade como
 `pessoal`, e nada do payload aparece em log ou mensagem de erro, porque o log
 da task é lido por quem não tem acesso à raw (ADR-0020). As mensagens citam só
 o contrato, o id do registro e contagens.
 
-A API devolveu lista vazia para toda a amostra do levantamento, então a
-estrutura vem do código-fonte (Contratoterceirizado::terceirizadoAPI). Valores
-como salário e custo chegam como texto pt-BR ("1.200,25") e seguem assim para a
-raw: converter é da Silver. Contrato sem terceirizado (`200 []`) conta como
+A estrutura foi lida no código-fonte (Contratoterceirizado::terceirizadoAPI)
+enquanto a API só devolvia lista vazia, e confirmada contra a API em
+2026-12-01: 1430 terceirizados em 57 de 173 contratos da UG 110161, com os 19
+campos planos previstos. Valores como salário e custo chegam como texto pt-BR
+("1.200,25") e seguem assim para a raw: converter é da Silver. Contrato sem terceirizado (`200 []`) conta como
 contrato vazio e não interrompe o bloco. Os terceirizados de um contrato vão
 numa escrita só, sem json_fields, porque o payload é plano.
 
 Cada linha é um trabalhador alocado, e a chave é só id, como o catálogo
-declara (hipótese até a API devolver dado). O payload já traz contrato_id; o
+declara: na medição, nenhum id se repetiu nem apareceu em mais de um contrato. O payload já traz contrato_id; o
 valor da URL deve coincidir com ele em toda linha, e a divergência falha antes
 da escrita. ClienteContratosGov.listar_subrecurso confere (e preenche quando
 falta); _validar_lote repete a conferência como segunda barreira, junto da

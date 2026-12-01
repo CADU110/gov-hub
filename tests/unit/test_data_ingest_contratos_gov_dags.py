@@ -434,13 +434,13 @@ class TestUgsQueZeraram:
 
 
 class TestDagSelector:
-    """A DAG de terceirizados fica fora do allowlist (issue #30).
+    """A pasta contratos_gov carrega inteira, terceirizados inclusive (issue #30).
 
-    A entidade veio vazia em toda a amostra observada e traz dado pessoal, e a
-    issue pede para entregar a DAG sem carregar enquanto for assim. A linha do
-    `dag_selector` é uma regex com lookahead, e não uma lista de arquivos, para
-    que a exclusão valha só para esta DAG e as próximas da pasta entrem sem
-    editar o allowlist. Estes testes guardam as três partes dessa escolha.
+    A DAG de terceirizados chegou a ser entregue fora do allowlist, por um
+    lookahead na linha da pasta, enquanto a entidade vinha vazia em toda a
+    amostra. A medição de 2026-12-01 achou dado (1430 linhas em 57 contratos da
+    UG 110161), e a exclusão caiu. Estes testes impedem que ela volte por
+    engano e que a linha da pasta deixe de cobrir as DAGs que ainda vão entrar.
     """
 
     TERCEIRIZADO = "contrato_terceirizado_ingest_dag.py"
@@ -451,17 +451,15 @@ class TestDagSelector:
 
         return DagSelector(dags_folder=DAGS_FOLDER.parents[1])
 
-    def test_terceirizado_nao_carrega(self, selector) -> None:
-        assert not selector.is_included(DAGS_FOLDER / self.TERCEIRIZADO)
+    def test_terceirizado_carrega(self, selector) -> None:
+        assert selector.is_included(DAGS_FOLDER / self.TERCEIRIZADO)
 
-    def test_as_demais_dags_da_pasta_carregam(self, selector) -> None:
+    def test_todas_as_dags_da_pasta_carregam(self, selector) -> None:
         for caminho in sorted(DAGS_FOLDER.glob("*.py")):
-            if caminho.name == self.TERCEIRIZADO:
-                continue
             assert selector.is_included(caminho), caminho.name
 
     def test_dag_futura_da_pasta_carrega_sem_editar_o_selector(self, selector) -> None:
-        """O lookahead não pode virar uma lista de exceções a manter à mão.
+        """A linha da pasta, e não uma lista de arquivos, cobre as próximas DAGs.
 
         O arquivo abaixo é da issue #31, que ainda não existe na pasta: o
         `is_included` decide pelo caminho, não pelo disco. Trocar por uma DAG

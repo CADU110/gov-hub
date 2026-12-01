@@ -398,36 +398,49 @@ API na mesma data, em quantidade e nos mesmos `id`: 107633 (12), 109701 (7) e
 contagem se mantém depois de uma segunda execução (o `dt_ingest` é atualizado
 pelo upsert). O log completo da execução não contém CPF mascarado.
 
-### Terceirizados: estrutura tirada do código, dado pessoal e DAG desligada
+### Terceirizados: estrutura tirada do código e confirmada na API, dado pessoal
 
 `GET /api/contrato/{contrato_id}/terceirizados` responde sem token, em lista,
-sem paginação nem filtro de data, como os outros sub-recursos. A diferença é
-que **não há medição**: no levantamento de **2026-09-15** a API devolveu `[]`
-nos 6 contratos consultados, e as tentativas de ampliar a amostra em 25 e 26 de
-novembro falharam antes de qualquer resposta — `contratos.comprasnet.gov.br`
-fecha o handshake TLS, recebe a requisição inteira e reseta a conexão sem
-devolver um byte, também em `/` e de duas redes diferentes. Não é DNS, porta
-nem TLS: é o outro lado.
+sem paginação nem filtro de data, como os outros sub-recursos. No levantamento
+de **2026-09-15** a API devolveu `[]` nos 6 contratos consultados, e as
+tentativas de ampliar a amostra em 25 e 26 de novembro falharam antes de
+qualquer resposta (`contratos.comprasnet.gov.br` resetava a conexão depois do
+handshake TLS, de duas redes diferentes). Por isso a DAG foi escrita sobre o
+código-fonte público do Comprasnet Contratos
+(`Contratoterceirizado::terceirizadoAPI`, gitlab.com/comprasnet/contratos,
+`master` em `adb9f9ee`, lido em **2026-11-25**) e entregue primeiro fora do
+`dag_selector`, como a issue #30 pede enquanto a entidade vier vazia.
 
-Sem dado observado, a estrutura vem do código-fonte público do Comprasnet
-Contratos (`Contratoterceirizado::terceirizadoAPI`, gitlab.com/comprasnet/
-contratos, `master` em `adb9f9ee`, lido em **2026-11-25**): 19 campos, todos
-planos — `id`, `contrato_id`, `usuario`, `funcao_id`,
-`descricao_complementar`, `jornada`, `unidade`, `salario`, `custo`,
-`escolaridade_id`, `data_inicio`, `data_fim`, `situacao`, `aux_transporte`,
-`vale_alimentacao`, `numero_contrato`, `unidade_gestora`,
-`unidade_gestora_nome` e `fornecedor_identificador`.
+A API voltou a responder, e a medição de **2026-12-01** achou dado. As UGs
+201057 e 200005 vieram vazias; a 110161 (órgão 63000) tem mão de obra
+alocada:
+
+```bash
+uv run python -m scripts.contratos_gov.medir_subrecurso terceirizados --ug 110161 --max 500
+```
+
+| UG | Contratos | Com terceirizado | Linhas | `id` distintos | `id` em mais de um contrato | Maior lote |
+|---|---|---|---|---|---|---|
+| 201057 | 113 | 0 | 0 | 0 | 0 | — |
+| 200005 | 60 | 0 | 0 | 0 | 0 | — |
+| 110161 | 173 | 57 | 1430 | 1430 | 0 | 264 (contrato 133624) |
+
+Os 19 campos são exatamente os do serializador, todos planos: `id`,
+`contrato_id`, `usuario`, `funcao_id`, `descricao_complementar`, `jornada`,
+`unidade`, `salario`, `custo`, `escolaridade_id`, `data_inicio`, `data_fim`,
+`situacao`, `aux_transporte`, `vale_alimentacao`, `numero_contrato`,
+`unidade_gestora`, `unidade_gestora_nome` e `fornecedor_identificador`. Nenhuma
+linha sem `id`, e o `contrato_id` do payload coincidiu com o da URL em todas.
 
 Daí as decisões da `contrato_terceirizado_ingest_dag`:
 
-- a chave primária é só `id`, como o catálogo declara, mas aqui é **hipótese**:
-  nenhuma linha foi observada. Vale pelo padrão dos outros sub-recursos, e cai
-  se a API mostrar o contrário;
+- a chave primária é só `id`, como o catálogo declara: na medição, nenhum `id`
+  se repetiu nem apareceu em mais de um contrato;
 - o payload traz `contrato_id`; a DAG compara com o da URL em toda linha e falha
   antes da escrita se divergirem, como no item, no cronograma e nos arquivos.
   Registro sem `id` ou com `id` repetido no mesmo lote também interrompe;
 - contrato sem terceirizado (`200 []`) conta como contrato vazio, não grava e
-  não interrompe o bloco — na amostra, foi o caso de todos;
+  não interrompe o bloco — é o caso de 116 dos 173 contratos da UG 110161;
 - os terceirizados de um contrato vão numa escrita só, sem `json_fields`,
   porque nenhum campo é objeto ou lista;
 - a agenda é sábado 17:00, entre prepostos (16:30) e despesas acessórias
@@ -440,51 +453,58 @@ payload, porque o log da task é legível por quem não tem acesso à raw
 (ADR-0020). `test_log_da_ingestao_nao_expoe_dado_pessoal` guarda a regra em vez
 de confiar na convenção.
 
-Particularidades que a Silver precisa tratar, lendo o serializador:
+Particularidades que a Silver precisa tratar, conferidas na API:
 
-- `usuario` traz **CPF mascarado e nome no mesmo campo** (`***.NNN.NNN-**
-  NOME`). Separar os dois é da Silver, e o CPF já chega parcial da origem: não
-  serve como chave;
-- `fornecedor_identificador` é o CNPJ da empresa, não do trabalhador;
+- `usuario` traz **CPF mascarado e nome no mesmo campo**, no formato
+  `***NNNNNNNN** - NOME`: sem pontuação, com oito dígitos visíveis e o nome
+  depois de ` - `. O serializador sugeria `***.NNN.NNN-** NOME`, e a API
+  desmentiu; separar pelo ` - `. O CPF chega parcial da origem e não serve
+  como chave;
+- `fornecedor_identificador` é o CNPJ da empresa (`99.999.999/9999-99`), não do
+  trabalhador;
 - `funcao_id` e `escolaridade_id` terminam em `_id` mas carregam **rótulo de
-  texto** (`"Ajudante"`, `"Ensino médio completo"`), não o id da tabela de
-  domínio. Tratar como chave estrangeira daria junção vazia;
+  texto** em todas as linhas, não o id da tabela de domínio. Tratar como chave
+  estrangeira daria junção vazia;
 - `salario`, `custo`, `aux_transporte` e `vale_alimentacao` chegam como texto
-  pt-BR (`"1.200,25"`) e seguem assim para a raw: converter é da Silver;
-- o recorte temporal da Silver sai de `data_inicio` e `data_fim`, e `data_fim`
-  é nula enquanto a alocação está aberta;
+  pt-BR (`9.999,99`) e seguem assim para a raw: converter é da Silver;
+- `jornada` vem como inteiro (40, 44, 36, 30 e 48 horas na UG 110161);
+- `situacao` é texto: 839 `Ativo` e 591 `Inativo` na medição;
+- o recorte temporal da Silver sai de `data_inicio` (`AAAA-MM-DD`) e
+  `data_fim`, que é nula enquanto a alocação está aberta: preenchida em 567 de
+  1430 linhas;
 - nulo e inteiro no mesmo lote eram achatados pelo `pandas.json_normalize` do
   `cliente_postgres`, que transformava `jornada` 44 em `44.0` e o nulo no texto
   `'NaN'`. Corrigido nesta branch (`fix(cliente_postgres)`), com
-  `test_warehouse_preserva_inteiro_e_nulo` cobrindo o caso.
+  `test_warehouse_preserva_inteiro_e_nulo` cobrindo o caso — e conferido com
+  dado real abaixo.
 
-Conferido no backend `warehouse` em **2026-11-26**, com o Postgres do compose:
-`test_reexecucao_nao_duplica_e_atualiza` e
-`test_colunas_chegam_como_vieram_da_fonte` passam — duas execuções não duplicam
-(upsert por `id`, `dt_ingest` atualizado) e as colunas chegam como vieram da
-fonte, inteiro e nulo incluídos. Os quatro testes que batem na API ficaram em
-skip, pelo mesmo motivo da medição. Na mesma execução os dois equivalentes de
-`contrato_arquivo` também passaram, o que confirma que a correção de tipos do
-`cliente_postgres` resolve a falha registrada na seção de arquivos.
+Conferido no backend `warehouse` em **2026-12-01**, com o Postgres do compose
+(raw de ativos semeada com os 173 contratos da UG 110161, Variable
+`contratos_gov_escopo_orgaos` em `["63000"]` durante o teste e
+`INGEST_MAX_CONTRATOS=50`):
 
-**A DAG é entregue fora do `dag_selector`**, como a issue #30 pede para o caso
-de a entidade continuar vazia. O motivo: ligá-la hoje significaria milhares de
-chamadas semanais para uma entidade sem nenhuma linha observada, gravando dado
-pessoal cuja estrutura ninguém conferiu contra a fonte. O custo de deixar
-desligado é zero, e o de ligar no escuro, não.
+| Execução | Contratos | Vazios | Linhas | `id` distintos | Blocos |
+|---|---|---|---|---|---|
+| 1ª | 50 | 31 | 598 | 598 | 2 |
+| 2ª | 50 | 31 | 598 | 598 | 2 |
 
-A linha do allowlist é uma regex com lookahead
-(`data_ingest/contratos_gov/(?!contrato_terceirizado_ingest_dag\.py)`), e não
-uma lista de arquivos, para que as próximas DAGs da pasta entrem sem editar o
-`dag_selector`. `TestDagSelector`, em
-`tests/unit/test_data_ingest_contratos_gov_dags.py`, fixa as três partes: esta
-DAG fora, as outras dentro, e uma DAG futura dentro.
+A segunda execução não duplica: o upsert por `id` mantém as 598 linhas e
+atualiza o `dt_ingest`. `dt_ingest` e `contrato_id` estão preenchidos em toda
+linha. Três contratos batem com a API na mesma data, em quantidade e no
+conjunto de `id`: 133624 (264), 122771 (89) e 4862 (73). Na raw, `jornada` só
+tem `36`, `40` e `44`, sem `44.0`, e as 222 alocações abertas têm `data_fim`
+nulo, sem `'NaN'`. Os logs das duas execuções não contêm CPF mascarado.
+Os seis testes de `tests/integration/test_contrato_terceirizado_flow.py`
+passam, inclusive os quatro que batem na API e antes ficavam em skip; a
+amostra padrão do arquivo passou a ser `122771,4862,139826` (dois contratos
+com dado e um vazio).
 
-Para ligar: refazer a medição com
-`uv run python -m scripts.contratos_gov.medir_subrecurso terceirizados --ug
-<codigo> --max 200` (a sugestão da issue é UG grande com contrato de serviço
-com mão de obra); se vier linha, conferir a chave `id` contra o resultado,
-apagar o lookahead e registrar a medição aqui.
+**A DAG agora carrega no deployment.** O lookahead que a tirava do
+`dag_selector` caiu, e a pasta voltou a ser uma linha simples
+(`data_ingest/contratos_gov/`). `TestDagSelector`, em
+`tests/unit/test_data_ingest_contratos_gov_dags.py`, fixa que esta DAG carrega,
+que todas as da pasta carregam e que uma DAG futura entra sem editar o
+allowlist.
 
 ### Sobre o código do MGI: 46000, não 48000
 
@@ -505,7 +525,9 @@ ADR-0019/0020). Fica o dado para quem for fechar a pendência.
   decididas aqui.
 - **Comportamento sob varredura completa.** Nunca observado. Ver a ressalva da
   decisão de concorrência.
-- **Estrutura das entidades da Fase 4.** `contrato_terceirizado`,
-  `contrato_despesa_acessoria`, `contrato_ocorrencia` e
-  `contrato_domicilio_bancario` vieram vazias em toda a amostra: a chave primária
-  declarada no catálogo para elas é hipótese, a confirmar ao implementar a DAG.
+- **Estrutura das entidades da Fase 4.** `contrato_despesa_acessoria`,
+  `contrato_ocorrencia` e `contrato_domicilio_bancario` vieram vazias em toda a
+  amostra: a chave primária declarada no catálogo para elas é hipótese, a
+  confirmar ao implementar a DAG. `contrato_terceirizado` saiu desta lista em
+  2026-12-01, quando a UG 110161 devolveu dado; vale tentar UGs com mão de obra
+  alocada também para as outras três.
