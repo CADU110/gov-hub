@@ -9,10 +9,13 @@ contratos_gov_escopo_orgaos). Uma chamada por contrato é inevitável; expandir
 uma task por ID excederia o core.max_map_length, então o Airflow expande apenas
 blocos (ADR-0021).
 
-Nenhuma resposta real com dados foi observada. A issue registra listas vazias
-nos seis contratos consultados em 2026-09-15, e a estrutura vem do código-fonte
-público (Contratodespesaacessoria::despesaAcessoriaAPI), onde id é a chave
-serial da tabela de origem. A raw guarda o payload como veio, e a chave é
+A issue registra listas vazias nos seis contratos consultados em 2026-09-15.
+Por isso, a estrutura veio do código-fonte público
+(Contratodespesaacessoria::despesaAcessoriaAPI), onde id é a chave serial da
+tabela de origem. Em 2026-12-01, a API devolveu um registro com os sete campos
+previstos, mas a descrição TESTE e o valor 1,00 indicam um cadastro de teste.
+Falta conferir a unicidade de id com mais registros. A medição está em
+docs/notas/contratos-gov-ingestao.md. A raw guarda o payload como veio, e a chave é
 conferida a cada lote para que uma divergência entre fonte e código interrompa
 a execução em vez de duplicar linhas. Despesa acessória sem id ou com id repetido no mesmo lote falha porque
 o ON CONFLICT do warehouse recusa a mesma chave duas vezes no mesmo comando.

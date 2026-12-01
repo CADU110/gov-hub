@@ -283,14 +283,14 @@ execução (o `dt_ingest` é atualizado pelo upsert). O `object_storage` (um
 Parquet por contrato e por run, com a `observacao` inteira) é coberto por
 `test_cada_contrato_tem_arquivo_proprio_no_object_storage`.
 
-### Despesas acessórias: estrutura lida do código-fonte
+### Despesas acessórias: estrutura do código-fonte, formato visto na API
 
 Segundo a issue #31, `GET /api/contrato/{contrato_id}/despesas_acessorias` não
 pagina nem filtra por data, e o levantamento feito na abertura da issue, em
-2026-09-15, encontrou `[]` nos seis contratos consultados. Nenhum campo do
-payload foi visto, e uma nova tentativa a partir do ambiente onde a DAG foi
-escrita, em 2026-11-25, teve a conexão recusada pela API logo depois do
-handshake TLS, em qualquer caminho e de duas redes diferentes.
+2026-09-15, encontrou `[]` nos seis contratos consultados. Em 2026-11-24 e
+2026-11-25, de duas redes diferentes, o servidor concluiu o handshake TLS e
+encerrou a conexão sem responder. Por isso, a DAG foi escrita sem uma resposta
+com dados.
 
 A estrutura saiu do código-fonte público do Comprasnet Contratos
 (gitlab.com/comprasnet/contratos, `master` em `adb9f9ee`, lido em 2026-11-25).
@@ -315,25 +315,54 @@ de contrato cuja unidade tem sigilo não aparece. E o modelo usa exclusão lógi
 última versão gravada dela.
 
 A `contrato_despesa_acessoria_ingest_dag` segue o molde do cronograma e grava o
-payload como vier. A chave primária `id` tem apoio no código-fonte, mas não foi
-conferida contra dado real.
+payload como vier. A chave primária `id` tem apoio no código-fonte, mas a
+unicidade entre contratos ainda não foi conferida na API.
 
-Duas proteções cobrem essa lacuna. A DAG compara o `contrato_id` do payload com o
+Medição de **2026-12-01**, com uma chamada para cada contrato ativo de duas UGs:
+
+| UG | Órgão | Contratos | Com despesa | Linhas | Falhas |
+|---|---|---|---|---|---|
+| 201057 | 46000 | 112 | 0 | 0 | 0 |
+| 110161 | 63000 | 172 | 1 | 1 | 0 |
+
+No mesmo dia, uma busca em 500 contratos ativos de várias UGs, com os de locação
+primeiro e parte dos contratos da tabela, encontrou só esse registro.
+
+O registro é do contrato 3670 e tem os sete campos da tabela do código-fonte.
+`id` e `contrato_id` são inteiros, `contrato_id` coincide com o da URL,
+`tipo_id` traz `Taxa`, `recorrencia_id` traz `Anual`, `vencimento` vem como
+`AAAA-MM-DD` e `valor` é texto pt-BR. `descricao_complementar` traz `TESTE` e
+`valor` traz `1,00`, o que indica um cadastro de teste na origem. O registro
+confirma o formato, mas não serve para avaliar o conteúdo de despesas reais.
+
+A função `ingest_contracts` também foi executada em 2026-12-01 fora do Airflow,
+com a API real, `RAW_BACKEND=warehouse` e um PostgreSQL temporário. Dos
+contratos 2289 e 3670, o primeiro veio vazio e o segundo gravou uma linha. A
+segunda execução manteve uma linha e atualizou `dt_ingest`. A tabela tem
+`PRIMARY KEY (id)`, e os sete campos, comparados como texto, são iguais aos da
+API. Esse teste não cobre a seleção de contratos, o fan-out nem o agendamento
+da DAG.
+
+A DAG tem duas proteções. Ela compara o `contrato_id` do payload com o
 da URL em toda linha, e falha antes da escrita se divergirem ou se faltar `id`
 ou houver `id` repetido no mesmo lote. Contrato sem despesa acessória conta como
 vazio e não interrompe o bloco, e uma execução em que todos os contratos vêm
 vazios termina com total zero.
 
-`write_raw` não cria a tabela quando recebe lista vazia. Se a API continuar
-vazia, `raw_contrato_despesa_acessoria` não existe, e o source Bronze que o
-catálogo declara aponta para uma tabela ausente. Nesse caso a DAG deve ficar
-fora do `dag_selector`, com o motivo registrado aqui, como a issue #31 prevê.
+`write_raw` não cria a tabela quando recebe lista vazia. Se todos os contratos
+do escopo vierem vazios, `raw_contrato_despesa_acessoria` não existe, e o source
+Bronze que o catálogo declara aponta para uma tabela ausente. A issue #31 prevê
+deixar a DAG fora do `dag_selector` se a entidade continuar vazia. O único
+registro encontrado parece ser de teste e está fora do escopo padrão (46000).
+Hoje a DAG é carregada, porque o `dag_selector` inclui a pasta
+`data_ingest/contratos_gov/`. Mantê-la ligada ou não é uma decisão para a
+revisão do PR.
 
-Falta uma amostra com dados para conferir contra a API a chave primária, o
-formato dos campos e a classificação da entidade. Ela continua `publico`,
-porque nenhum campo do serializador identifica pessoa física. A exceção possível
-é `descricao_complementar`, que é texto livre e deve ser olhada na primeira
-amostra.
+Ainda falta executar a DAG no Airflow e conferir, com mais registros, a
+unicidade de `id` entre contratos e a classificação da entidade. Ela continua
+`publico`, porque nenhum campo do serializador identifica pessoa física. A
+exceção possível é `descricao_complementar`, que é texto livre. O valor `TESTE`
+não permite avaliar se o campo recebe dado pessoal.
 
 ### Sobre o código do MGI: 46000, não 48000
 

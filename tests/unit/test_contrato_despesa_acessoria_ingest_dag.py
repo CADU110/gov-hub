@@ -1,9 +1,9 @@
 """Comportamento da ingestão das despesas acessórias por contrato (issue #31).
 
-A API devolveu só listas vazias, então os registros destes testes seguem o
-formato de Contratodespesaacessoria::despesaAcessoriaAPI no código-fonte
-público, e não uma resposta real: contrato_id inteiro, tipo e recorrência por
-descrição e valor em texto pt-BR.
+Os registros destes testes são sintéticos e seguem o formato de
+Contratodespesaacessoria::despesaAcessoriaAPI no código-fonte público:
+contrato_id inteiro, tipo e recorrência por descrição e valor em texto pt-BR.
+Um registro devolvido pela API em 2026-12-01 confirmou esse formato.
 """
 
 from pathlib import Path
