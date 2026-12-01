@@ -4,8 +4,9 @@ site_description: >-
   Software (GCES): contribuição ao projeto open source Gov Hub BR com a
   ingestão da API do Contratos.gov.br, sprint a sprint, com issues, PRs,
   commits e decisões.
-repo_url: https://github.com/GovHub-br/gov-hub
-repo_name: GovHub-br/gov-hub
+site_url: https://cadu110.github.io/gov-hub/
+repo_url: https://github.com/CADU110/gov-hub
+repo_name: CADU110/gov-hub
 edit_uri: ""
 docs_dir: docs
 
