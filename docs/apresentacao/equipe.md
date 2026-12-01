@@ -102,16 +102,16 @@ recebeu aprovação e segue aberto.
 
 | Membro | Submetidos | Aceitos | PRs |
 |---|---|---|---|
-| FelipeFreire-gf | 2 | 1 | [#38](https://github.com/GovHub-br/gov-hub/pull/38) ✅, [#49](https://github.com/GovHub-br/gov-hub/pull/49) (aprovado) |
-| leozinlima | 6 | 1 | [#50](https://github.com/GovHub-br/gov-hub/pull/50), [#51](https://github.com/GovHub-br/gov-hub/pull/51), [#60](https://github.com/GovHub-br/gov-hub/pull/60), [#61](https://github.com/GovHub-br/gov-hub/pull/61) ✅, [#62](https://github.com/GovHub-br/gov-hub/pull/62), [fork #2](https://github.com/CADU110/gov-hub/pull/2) |
+| FelipeFreire-gf | 2 | 1 | [#38](https://github.com/GovHub-br/gov-hub/pull/38) (integrado), [#49](https://github.com/GovHub-br/gov-hub/pull/49) (aprovado) |
+| leozinlima | 6 | 1 | [#50](https://github.com/GovHub-br/gov-hub/pull/50), [#51](https://github.com/GovHub-br/gov-hub/pull/51), [#60](https://github.com/GovHub-br/gov-hub/pull/60), [#61](https://github.com/GovHub-br/gov-hub/pull/61) (integrado), [#62](https://github.com/GovHub-br/gov-hub/pull/62), [fork #2](https://github.com/CADU110/gov-hub/pull/2) |
 | MateuSansete | 2 | 0 | [#78](https://github.com/GovHub-br/gov-hub/pull/78), [#79](https://github.com/GovHub-br/gov-hub/pull/79) |
 | jsalless | 3 | 0 | [#40](https://github.com/GovHub-br/gov-hub/pull/40), [#58](https://github.com/GovHub-br/gov-hub/pull/58), [#80](https://github.com/GovHub-br/gov-hub/pull/80) |
 | PedrooCamilo | 1 | 0 | [#83](https://github.com/GovHub-br/gov-hub/pull/83) |
 | maaduh | 0 | 0 | — |
-| henriquecarv3 | 1 | 1 | [#35](https://github.com/GovHub-br/gov-hub/pull/35) ✅ |
+| henriquecarv3 | 1 | 1 | [#35](https://github.com/GovHub-br/gov-hub/pull/35) (integrado) |
 | WolffStein | 2 | 0 | [#55](https://github.com/GovHub-br/gov-hub/pull/55), [#84](https://github.com/GovHub-br/gov-hub/pull/84) |
 | CADU110 | 0 | 0 | — (o [fork #1](https://github.com/CADU110/gov-hub/pull/1), de integração interna, não entra na contagem) |
-| ArtyMend07 | 4 | 1 | [#39](https://github.com/GovHub-br/gov-hub/pull/39) ✅, [#52](https://github.com/GovHub-br/gov-hub/pull/52), [#57](https://github.com/GovHub-br/gov-hub/pull/57), [#82](https://github.com/GovHub-br/gov-hub/pull/82) |
+| ArtyMend07 | 4 | 1 | [#39](https://github.com/GovHub-br/gov-hub/pull/39) (integrado), [#52](https://github.com/GovHub-br/gov-hub/pull/52), [#57](https://github.com/GovHub-br/gov-hub/pull/57), [#82](https://github.com/GovHub-br/gov-hub/pull/82) |
 | johnaopedro | 0 | 0 | — |
 | gabrielfreitass1 | 1 | 0 | [fork #3](https://github.com/CADU110/gov-hub/pull/3) (fechado) |
 | frmiza | 0 | 0 | — |
