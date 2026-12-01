@@ -287,4 +287,4 @@ vez de sinal.
 - [ADR-0016 — Tipagem de Parquet: promover Staging (MinIO) → Bronze](./0016-tipagem-parquet-staging-bronze.md)
 - [Padrão de Arquitetura de Dados — MGI/SEGES/CDATA, v3.0](./arquitetura_dados_mgi.pdf)
   (documento interno de referência, ambiente DEV).
-- [Catálogo de sistemas estruturantes](../../catalogo/README.md)
+- [Catálogo de sistemas estruturantes](https://github.com/GovHub-br/gov-hub/blob/main/catalogo/README.md)
