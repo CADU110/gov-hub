@@ -329,13 +329,15 @@ entidades:
     chave_primaria: [contrato_id]
     classificacao: pessoal
     chaves: []
-    # Fase 4: em 2026-11-17, 40 contratos da raw local responderam 404 "Contrato
-    # sem domicílio bancário registrado pelo AntecipaGov.", então a estrutura não
-    # foi vista em dado real. Ela vem do schema `DomicilioBancario` da OpenAPI e
-    # de ContratoController::operacoesDomicilioBancarioPorContrato
+    # Fase 4: a estrutura vem do schema `DomicilioBancario` da OpenAPI e de
+    # ContratoController::operacoesDomicilioBancarioPorContrato
     # (gitlab.com/comprasnet/contratos): a resposta é UM objeto por contrato,
     # {unidade_gestora, contrato_id, contrato, domiciliosbancarios: [...]}, e não
-    # lista; a ausência é 404 {"error"}, que o cliente traduz para None.
+    # lista; a ausência é 404 {"error"}, que o cliente traduz para None. Em
+    # 2026-11-17, 88 contratos da raw local (Judiciário e Legislativo, UGs com
+    # utiliza_antecipagov "Não") responderam 404 "sem domicílio"; em 2026-12-01,
+    # 1 de 40 contratos do MEC (UG com "Sim") respondeu 200 nesse formato, com
+    # campos bancários em texto (docs/notas/contratos-gov-ingestao.md).
     # - granularidade e chave [contrato_id]: a raw guarda o objeto como veio,
     #   com domiciliosbancarios em JSON, sem explodir a lista. Cada id da lista é
     #   o de uma operação AntecipaGov, ligada aos contratos pela tabela
@@ -346,5 +348,5 @@ entidades:
     # - classificacao pessoal: banco, agência e conta são do fornecedor, que
     #   pode ser pessoa física (30 dos 1.718 contratos da raw local, em
     #   2026-11-17); conta bancária de pessoa física é dado pessoal.
-    # Confirmar formato, chave e unicidade quando o primeiro domicílio real for
-    # ingerido (docs/notas/contratos-gov-ingestao.md).
+    # Formato confirmado em um caso real; falta confirmar chave e unicidade
+    # (mesmo id em vários contratos) na primeira carga em homologação.

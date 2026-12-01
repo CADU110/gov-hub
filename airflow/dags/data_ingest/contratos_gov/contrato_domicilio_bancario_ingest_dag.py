@@ -26,13 +26,17 @@ ocorrências nesse ponto:
   bloco. Qualquer outro 404, 5xx ou timeout falha a task
   (ClienteContratosGov.consultar_domicilio_bancario).
 
-Entidade da fase 4: em 2026-11-17, todos os 40 contratos consultados
-responderam "sem domicílio", então a estrutura não foi vista em dado real; ela
-vem da OpenAPI e do código-fonte público (comentário da entidade em
-catalogo/sistemas/contratos_gov.yml). Se nenhum contrato do escopo tiver
-domicílio, nada é gravado, e no backend warehouse
-raw_contrato_domicilio_bancario só passa a existir na primeira execução que
-encontrar um; validate registra isso no log em vez de falhar.
+Entidade da fase 4. A estrutura veio da OpenAPI e do código-fonte público e foi
+confirmada em dado real em 2026-12-01: 1 dos 40 contratos do MEC consultados
+respondeu 200, e o objeto passou pelo cliente sem ajuste
+(docs/notas/contratos-gov-ingestao.md). O 404 "sem domicílio" é a resposta
+comum e não indica falha de acesso: a rota é pública, e o 404 só sai quando o
+contrato existe e não tem operação AntecipaGov. Os 88 contratos sondados em
+2026-11-17 eram todos de UGs com utiliza_antecipagov "Não" (Judiciário e
+Legislativo). Se nenhum contrato do escopo tiver domicílio, nada é gravado, e no
+backend warehouse raw_contrato_domicilio_bancario só passa a existir na
+primeira execução que encontrar um; validate registra isso no log em vez de
+falhar.
 
 O cliente confere o contrato_id do objeto contra o da URL; _validar_domicilio
 repete a conferência como segunda barreira e exige id em cada operação antes da
@@ -264,8 +268,9 @@ def contrato_domicilio_bancario_dag() -> None:
                 "Nenhum dos %s contrato(s) consultados tem domicílio bancário: nada "
                 "foi gravado nesta execução. Se nenhuma execução anterior gravou, "
                 "%s.raw_%s ainda não existe no backend warehouse (nem há Parquet "
-                "no object_storage) e a Bronze não tem o que ler. Esperado na "
-                "fase 4 enquanto a fonte só responder 404 sem domicílio.",
+                "no object_storage) e a Bronze não tem o que ler. Esperado quando "
+                "as UGs do escopo não usam o AntecipaGov (utiliza_antecipagov "
+                "'Não').",
                 consultados,
                 SISTEMA,
                 ENTIDADE,

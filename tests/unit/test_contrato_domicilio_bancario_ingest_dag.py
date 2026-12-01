@@ -1,16 +1,17 @@
 """Comportamento da ingestão do domicílio bancário por contrato (issue #33).
 
-A API respondeu 404 "sem domicílio" em todos os contratos consultados, então
-nenhum payload aqui foi observado na fonte. DOMICILIO_SINTETICO segue a
-estrutura do schema `DomicilioBancario` da spec OpenAPI
-(https://contratos.comprasnet.gov.br/docs/api-docs.json) e de
+DOMICILIO_SINTETICO segue a estrutura do schema `DomicilioBancario` da spec
+OpenAPI (https://contratos.comprasnet.gov.br/docs/api-docs.json) e de
 ContratoController::formataOperacoesDomicilioBancario no código-fonte; os
-valores bancários são fictícios, com zeros à esquerda de propósito.
+valores bancários são fictícios, com zeros à esquerda de propósito. O payload
+continua sintético porque o real tem conta de fornecedor (dado pessoal) e não
+deve ser versionado.
 
 Os testes provam que a DAG grava o objeto como veio, uma linha por contrato,
-com contrato_id como chave e domiciliosbancarios como JSON. Eles NÃO provam
-que a fonte entrega esse formato em dado real: isso continua pendente de
-homologação, com o primeiro domicílio real (catalogo/sistemas/contratos_gov.yml).
+com contrato_id como chave e domiciliosbancarios como JSON. Que a fonte entrega
+esse formato foi conferido à parte, num caso real de 2026-12-01
+(docs/notas/contratos-gov-ingestao.md); chave e unicidade ficam para a primeira
+carga em homologação (catalogo/sistemas/contratos_gov.yml).
 """
 
 import copy

@@ -332,6 +332,47 @@ Nenhuma resposta `5xx`, nenhum timeout, nenhuma retentativa; 51 chamadas em
 sem domicílio. A amostra é pequena e concentrada em poucos órgãos, e não diz
 nada sobre a frequência de domicílios no órgão 46000.
 
+#### Por que o 404 era a única resposta (investigação de 2026-12-01)
+
+A orientação foi descartar credencial, licença ou convênio vencido antes de
+aceitar o 404 como ausência real. Não é o caso:
+
+- **a rota é pública e o 404 é de negócio.** Em `routes/api.php`, o
+  `GET /contrato/{contrato_id}/domiciliobancario` fica no grupo sem middleware de
+  autenticação, e `operacoesDomicilioBancarioPorContrato` só devolve "Contrato
+  sem domicílio bancário registrado pelo AntecipaGov." depois de achar o
+  contrato e encontrar vazia a relação `antecipagovs()` (tabela
+  `contrato_antecipagov`). Falha de acesso seria `401`/`403`. Quem grava nessa
+  tabela é a plataforma AntecipaGov, pelos `POST /api/antecipagov/*` com JWT, e
+  não o consumidor da API aberta. O repositório
+  `gitlab.com/comprasnet/contratos` passou a exigir login. A leitura foi feita
+  no espelho público `gitlab.com/load-test3/comprasnet-contratos-464`, commit
+  `39152e2` de 2026-10-09;
+- **a amostra de 2026-11-17 não tinha órgão aderente.** A raw local só tem
+  Judiciário e Legislativo (17000 CNJ, 11000 STJ, 02000 Senado, 13000 Justiça
+  Militar, 03000 TCU, 10000 STF). O AntecipaGov atende contratos de órgãos
+  aderentes: os do SISG e, desde jun/2025, os de fora do SISG que aderirem
+  (IN SEGES/MGI nº 82/2025). O cabeçalho por UG traz
+  `contratante.orgao.unidade_gestora.utiliza_antecipagov`. Consultada uma UG de
+  cada órgão da raw local, todas vieram `"Não"`, menos a da Justiça Militar,
+  que não estava na sondagem;
+- **com órgão aderente, o domicílio aparece.** 40 contratos ativos do MEC
+  (26000): os 30 de maior `valor_global` em Mão de Obra, Serviços e Serviços
+  de Engenharia, mais 10 por `md5(id)`. Resultado: 39 `404` "sem domicílio" e
+  1 `200` (contrato 642828, Mão de Obra, UG 150002 com
+  `utiliza_antecipagov = "Sim"`, 1 operação "Registrado" com `data_registro`
+  em 2026). Operação registrada em 2026 mostra que a integração continua
+  gravando. O objeto passou por `ClienteContratosGov.consultar_domicilio_bancario`
+  sem ajuste: `contrato_id` inteiro; `unidade_gestora`, `contrato`, `banco`,
+  `agencia`, `conta_bancaria` e `codigo_operacao_credito` como texto; `id`
+  inteiro. Só a forma foi registrada, nenhum valor bancário.
+
+Problemas da fonte encontrados no caminho, levados ao suporte do
+Contratos.gov.br: `docs/api-docs.json` responde `404` com "cannot be
+generated", e `GET /api/contrato/orgao/46000` (MGI) fecha a conexão sem
+resposta depois de cerca de 33 s (duas tentativas, curl código 52). Na mesma
+hora, o órgão 26000 respondeu normalmente (1.459 contratos, 4 MB).
+
 Daí as decisões da DAG:
 
 - **granularidade: uma linha por contrato**, com o objeto da fonte inteiro e
@@ -375,9 +416,10 @@ depois do limite (28 ativos e 22 inativos), 2 blocos, 4 task instances em
 respostas "sem domicílio" e nada gravado. `contratos_gov.raw_contrato_domicilio_bancario`
 não foi criada, o que é esperado.
 
-Como a fonte não devolveu domicílio, o caminho não vazio foi exercitado de duas
-formas, sempre com payload **sintético** (estrutura da OpenAPI, valores
-bancários fictícios):
+Como a amostra de 2026-11-17 não devolveu domicílio, o caminho não vazio foi
+exercitado de duas formas, sempre com payload **sintético** (estrutura da
+OpenAPI, valores bancários fictícios). O caso real de 2026-12-01 confirmou só o
+formato da resposta, pelo cliente, sem gravar:
 
 - testes unitários, nos dois backends (`test_contrato_domicilio_bancario_ingest_dag.py`);
 - `write_raw` contra o Postgres real do compose, num schema descartável
@@ -387,18 +429,25 @@ bancários fictícios):
   com 2 operações, e outro contrato criou a 2ª linha; zeros à esquerda
   preservados em `unidade_gestora` e dentro do JSON.
 
-Fica para a homologação, no primeiro domicílio real: confirmar o formato de
-objeto e os tipos dos campos, conferir se o mesmo `id` de operação aparece em
-mais de um contrato, comparar a raw com a API na mesma data (`contrato_id`,
-`dt_ingest` e a lista), confirmar a classificação, e repetir a execução para
-verificar que o upsert não duplica linhas.
+Formato de objeto e tipos dos campos estão confirmados (2026-12-01, acima).
+Fica para a homologação, na primeira carga com domicílio: conferir se o mesmo
+`id` de operação aparece em mais de um contrato, comparar a raw com a API na
+mesma data (`contrato_id`, `dt_ingest` e a lista), confirmar a classificação, e
+repetir a execução para verificar que o upsert não duplica linhas.
 
-Uma possibilidade, não medida: o cabeçalho por UG traz
+Uma possibilidade, agora com indício: o cabeçalho por UG traz
 `contratante.orgao.unidade_gestora.utiliza_antecipagov` (`"Sim"`/`"Não"`), que
-`achatar_contrato` hoje descarta. Se só UGs com `"Sim"` tiverem domicílio, a
-DAG poderia consultar apenas os contratos delas e cortar quase todas as
-chamadas. Isso muda a ingestão de cabeçalhos, fora do escopo da #33, e precisa
-antes ser confirmado contra o dado.
+`achatar_contrato` hoje descarta. Os 88 contratos sem domicílio eram de UGs com
+`"Não"`, e o único domicílio achado é de UG com `"Sim"`. Se só UGs com `"Sim"`
+tiverem domicílio, a DAG poderia consultar apenas os contratos delas e cortar
+quase todas as chamadas. O indício não prova a regra: o endpoint não filtra
+pela flag, e uma UG que a desligou pode manter operações antigas. A pergunta
+foi ao suporte. Isso muda a ingestão de cabeçalhos e fica fora do escopo da #33.
+
+Para validar localmente, a raw precisa de contratos de UG com
+`utiliza_antecipagov = "Sim"`. Com o limite padrão do compose, a raw pode ficar
+só com Judiciário e Legislativo, e todo contrato responde 404 "sem domicílio",
+sem indicar defeito.
 
 ### Sobre o código do MGI: 46000, não 48000
 
@@ -425,4 +474,6 @@ ADR-0019/0020). Fica o dado para quem for fechar a pendência.
   implementar a DAG. `contrato_ocorrencia` e `contrato_domicilio_bancario` já
   têm DAG, com a estrutura e a chave (`[id]` e `[contrato_id]`) fundamentadas
   no código-fonte e na OpenAPI (ver "Ocorrências" e "Domicílio bancário",
-  acima); falta confirmá-las em dado real, na homologação.
+  acima). O formato do domicílio foi confirmado num caso real em 2026-12-01;
+  falta confirmar a chave dos dois e a estrutura da ocorrência em dado real, na
+  homologação.
