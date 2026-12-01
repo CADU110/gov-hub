@@ -33,6 +33,9 @@ Os números deste site foram levantados pela API do GitHub (`gh`) em
 - **Pareado:** commit com `Co-authored-by` de outro membro. Conta para o
   autor (coluna "pareados (autor)") e para cada coautor (coluna "pareados
   (coautor)").
+- **Total com participação:** individuais + pareados (autor) + pareados
+  (coautor). Por isso a coluna não soma 72: um commit em par conta uma vez
+  para cada integrante que participou dele.
 - Membros que commitaram com mais de um nome ou e-mail foram unificados pelo
   login do GitHub.
 - Commits de checkpoint de ferramentas locais, que nunca foram enviados ao
@@ -40,7 +43,11 @@ Os números deste site foram levantados pela API do GitHub (`gh`) em
 
 ## Limitações
 
-- Trabalho feito junto, mas commitado sem `Co-authored-by`, aparece como
-  individual. É o caso do trio 3.
+- **Só o pareamento declarado é contado.** O git registra quem participou de
+  um commit apenas pelo `Co-authored-by`. Trabalho feito junto, mas commitado
+  sem ele, aparece como individual. É o caso do trio 3: cada integrante
+  commitou a sua parte no mesmo PR, o que se vê nos PRs, não na contagem. No
+  [fork #1](https://github.com/CADU110/gov-hub/pull/1) (`contrato_ativo`) há um
+  commit de cada integrante (implementação, alerta de UG e teste).
 - Revisões de código, discussões e medições contra a API não aparecem na
   contagem de commits, embora tenham sido parte grande do trabalho.
