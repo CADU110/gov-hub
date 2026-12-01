@@ -1,12 +1,12 @@
 # Sprints — visão geral
 
-A equipe trabalhou em **quatro trios** (a composição está em
-[Equipe e métricas](../equipe.md)). Em cada sprint, cada trio recebeu uma ou
-duas issues do épico do Contratos.gov.br.
+Os 13 integrantes trabalharam em **três trios e um quarteto**. Em cada
+sprint, cada grupo recebeu uma ou duas issues do épico do Contratos.gov.br.
+[Composição dos grupos](../equipe.md)
 
 ## Distribuição das issues
 
-| Sprint | Trio 1 | Trio 2 | Trio 3 | Trio 4 |
+| Sprint | Grupo 1 | Grupo 2 | Grupo 3 | Grupo 4 |
 |---|---|---|---|---|
 | [Sprint 1](sprint-1.md) | [#15](https://github.com/GovHub-br/gov-hub/issues/15) fundação | [#16](https://github.com/GovHub-br/gov-hub/issues/16) `unidade_contratante` | [#18](https://github.com/GovHub-br/gov-hub/issues/18) `contrato_ativo` | [#17](https://github.com/GovHub-br/gov-hub/issues/17) `orgao_contratante` |
 | [Sprint 2](sprint-2.md) | [#19](https://github.com/GovHub-br/gov-hub/issues/19) `contrato_inativo` | [#20](https://github.com/GovHub-br/gov-hub/issues/20) `contrato_historico` | [#21](https://github.com/GovHub-br/gov-hub/issues/21) `contrato_item` | [#22](https://github.com/GovHub-br/gov-hub/issues/22) `contrato_empenho` |
@@ -15,11 +15,12 @@ duas issues do épico do Contratos.gov.br.
 
 ## Situação de cada issue
 
-Legenda: **aceito** = PR com merge; **aprovado** = PR com revisão aprovada,
-aguardando merge; **em revisão** = PR aberto aguardando revisão; **em
-branch** = implementação pronta no fork, PR ainda não aberto.
+Em 01/12/2026, a coluna **Implementada?** indica se o código da entrega
+está no histórico de uma branch da equipe. **Em branch** indica que falta
+um PR próprio. **Em revisão** indica um PR aberto que aguarda aprovação.
+Um PR **aprovado** ainda aguarda merge. Um PR **aceito** já foi integrado.
 
-| Sprint | Issue | Trio | Executada? | PR | Situação do PR |
+| Sprint | Issue | Grupo | Implementada? | PR | Situação do PR |
 |---|---|---|---|---|---|
 | 1 | [#15](https://github.com/GovHub-br/gov-hub/issues/15) fundação | 1 | sim | [#38](https://github.com/GovHub-br/gov-hub/pull/38) | aceito em 28/09 |
 | 1 | [#16](https://github.com/GovHub-br/gov-hub/issues/16) `unidade_contratante` | 2 | sim | [#40](https://github.com/GovHub-br/gov-hub/pull/40) | em revisão |
@@ -37,8 +38,8 @@ branch** = implementação pronta no fork, PR ainda não aberto.
 | 4 | [#33](https://github.com/GovHub-br/gov-hub/issues/33) `contrato_domicilio_bancario` | 1 | sim | [#79](https://github.com/GovHub-br/gov-hub/pull/79) | em revisão |
 | 4 | [#28](https://github.com/GovHub-br/gov-hub/issues/28) `contrato_responsavel` | 2 | sim | [#83](https://github.com/GovHub-br/gov-hub/pull/83) | em revisão |
 | 4 | [#29](https://github.com/GovHub-br/gov-hub/issues/29) `contrato_preposto` | 2 | sim | [#80](https://github.com/GovHub-br/gov-hub/pull/80) | em revisão |
-| 4 | [#27](https://github.com/GovHub-br/gov-hub/issues/27) `contrato_arquivo` | 3 | parcial | — | em branch; medição contra a API bloqueada |
-| 4 | [#30](https://github.com/GovHub-br/gov-hub/issues/30) `contrato_terceirizado` | 3 | parcial | [#84](https://github.com/GovHub-br/gov-hub/pull/84) | em revisão; DAG entregue desligada |
+| 4 | [#27](https://github.com/GovHub-br/gov-hub/issues/27) `contrato_arquivo` | 3 | sim | — | em branch, API medida, 1 teste de integração falhou |
+| 4 | [#30](https://github.com/GovHub-br/gov-hub/issues/30) `contrato_terceirizado` | 3 | sim | [#84](https://github.com/GovHub-br/gov-hub/pull/84) | em revisão, DAG habilitada no PR |
 | 4 | [#31](https://github.com/GovHub-br/gov-hub/issues/31) `contrato_despesa_acessoria` | 4 | sim | [#82](https://github.com/GovHub-br/gov-hub/pull/82) | em revisão |
 
 ## PRs da equipe fora das issues
@@ -52,6 +53,11 @@ próprios, para não misturar escopo:
 | [#50](https://github.com/GovHub-br/gov-hub/pull/50) | leozinlima | MinIO fora do perfil padrão do compose | mudanças pedidas, já atendidas |
 | [#51](https://github.com/GovHub-br/gov-hub/pull/51) | leozinlima | `cliente_postgres` transformava inteiro em `44.0` e nulo em `'NaN'` | em revisão |
 | [#61](https://github.com/GovHub-br/gov-hub/pull/61) | leozinlima | teste de e-mail que quebrava o CI de todo PR novo | aceito em 17/11 |
+
+## PRs internos do fork vinculados a issues
+
+| PR | Autor | Entrega | Situação |
+|---|---|---|---|
 | [fork #2](https://github.com/CADU110/gov-hub/pull/2) | leozinlima | publicação empilhada sobre o histórico, dentro do fork | aberto |
 | [fork #3](https://github.com/CADU110/gov-hub/pull/3) | gabrielfreitass1 | garantia aberta contra a `main` do fork | fechado, substituído pelo [#57](https://github.com/GovHub-br/gov-hub/pull/57) |
 
@@ -60,6 +66,6 @@ próprios, para não misturar escopo:
 | | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Total |
 |---|---|---|---|---|---|
 | Issues planejadas | 4 | 4 | 4 | 7 | **19** |
-| Issues executadas | 4 | 4 | 4 | 5 completas + 2 parciais | **19** |
-| Issues com PR aberto | 4 | 4 | 3 | 6 | **17** |
+| Issues implementadas em branch | 4 | 4 | 4 | 7 | **19** |
+| Issues com PR submetido ao upstream | 4 | 4 | 3 | 6 | **17** |
 | PRs de issue aceitos | 2 | 0 | 0 | 0 | **2** |

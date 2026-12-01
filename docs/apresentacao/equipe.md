@@ -1,33 +1,38 @@
 # Equipe e métricas
 
-## Composição dos trios
+Em 01/12/2026, a equipe reunia **13 integrantes em quatro grupos**. Três trios
+ficaram com cinco issues cada, e o quarteto ficou com quatro. São **19 issues**
+ao longo de quatro sprints.
 
-| Trio | Membros | Issues |
+## Composição dos grupos
+
+| Grupo | Membros | Issues |
 |---|---|---|
-| Trio 1 | FelipeFreire-gf, leozinlima, MateuSansete | [#15](https://github.com/GovHub-br/gov-hub/issues/15), [#19](https://github.com/GovHub-br/gov-hub/issues/19), [#25](https://github.com/GovHub-br/gov-hub/issues/25), [#32](https://github.com/GovHub-br/gov-hub/issues/32), [#33](https://github.com/GovHub-br/gov-hub/issues/33) |
-| Trio 2 | jsalless, PedrooCamilo, maaduh | [#16](https://github.com/GovHub-br/gov-hub/issues/16), [#20](https://github.com/GovHub-br/gov-hub/issues/20), [#23](https://github.com/GovHub-br/gov-hub/issues/23), [#28](https://github.com/GovHub-br/gov-hub/issues/28), [#29](https://github.com/GovHub-br/gov-hub/issues/29) |
-| Trio 3 | henriquecarv3, WolffStein, CADU110 | [#18](https://github.com/GovHub-br/gov-hub/issues/18), [#21](https://github.com/GovHub-br/gov-hub/issues/21), [#24](https://github.com/GovHub-br/gov-hub/issues/24), [#27](https://github.com/GovHub-br/gov-hub/issues/27), [#30](https://github.com/GovHub-br/gov-hub/issues/30) |
-| Trio 4 | ArtyMend07, johnaopedro, gabrielfreitass1, frmiza | [#17](https://github.com/GovHub-br/gov-hub/issues/17), [#22](https://github.com/GovHub-br/gov-hub/issues/22), [#26](https://github.com/GovHub-br/gov-hub/issues/26), [#31](https://github.com/GovHub-br/gov-hub/issues/31) |
+| Grupo 1 | FelipeFreire-gf, leozinlima, MateuSansete | [#15](https://github.com/GovHub-br/gov-hub/issues/15), [#19](https://github.com/GovHub-br/gov-hub/issues/19), [#25](https://github.com/GovHub-br/gov-hub/issues/25), [#32](https://github.com/GovHub-br/gov-hub/issues/32), [#33](https://github.com/GovHub-br/gov-hub/issues/33) |
+| Grupo 2 | jsalless, PedrooCamilo, maaduh | [#16](https://github.com/GovHub-br/gov-hub/issues/16), [#20](https://github.com/GovHub-br/gov-hub/issues/20), [#23](https://github.com/GovHub-br/gov-hub/issues/23), [#28](https://github.com/GovHub-br/gov-hub/issues/28), [#29](https://github.com/GovHub-br/gov-hub/issues/29) |
+| Grupo 3 | henriquecarv3, WolffStein, CADU110 | [#18](https://github.com/GovHub-br/gov-hub/issues/18), [#21](https://github.com/GovHub-br/gov-hub/issues/21), [#24](https://github.com/GovHub-br/gov-hub/issues/24), [#27](https://github.com/GovHub-br/gov-hub/issues/27), [#30](https://github.com/GovHub-br/gov-hub/issues/30) |
+| Grupo 4 | ArtyMend07, johnaopedro, gabrielfreitass1, frmiza | [#17](https://github.com/GovHub-br/gov-hub/issues/17), [#22](https://github.com/GovHub-br/gov-hub/issues/22), [#26](https://github.com/GovHub-br/gov-hub/issues/26), [#31](https://github.com/GovHub-br/gov-hub/issues/31) |
 
 !!! note "Como a composição foi levantada"
-    A divisão de issues por trio é a combinada pela equipe. CADU110, membro
-    do trio 3, é também o dono do fork onde a equipe trabalha
+    A divisão de issues por grupo é a combinada pela equipe. CADU110, membro
+    do grupo 3, é também o dono do fork onde a equipe trabalha
     ([CADU110/gov-hub](https://github.com/CADU110/gov-hub)).
 
 ## Issues por membro
 
-As issues foram distribuídas por trio, então toda issue foi trabalhada **em
-grupo**. Nenhuma issue do épico foi atribuída a uma pessoa sozinha.
+A coluna “Issues do grupo” repete para cada integrante o total atribuído ao
+seu grupo. As 19 issues foram distribuídas coletivamente. A última coluna
+identifica quem abriu os PRs de correção do framework fora dessas issues.
 
-| Membro | Trio | Issues em grupo (trio) | Issues individuais | PRs fora de issue |
+| Membro | Grupo | Issues do grupo | Issues individuais | PRs fora das 19 issues |
 |---|---|---|---|---|
 | FelipeFreire-gf | 1 | 5 | 0 | — |
-| leozinlima | 1 | 5 | 0 | [#50](https://github.com/GovHub-br/gov-hub/pull/50), [#51](https://github.com/GovHub-br/gov-hub/pull/51), [#61](https://github.com/GovHub-br/gov-hub/pull/61) (em par com o trio) |
+| leozinlima | 1 | 5 | 0 | [#50](https://github.com/GovHub-br/gov-hub/pull/50), [#51](https://github.com/GovHub-br/gov-hub/pull/51), [#61](https://github.com/GovHub-br/gov-hub/pull/61) |
 | MateuSansete | 1 | 5 | 0 | — |
 | jsalless | 2 | 5 | 0 | — |
 | PedrooCamilo | 2 | 5 | 0 | — |
 | maaduh | 2 | 5 | 0 | — |
-| henriquecarv3 | 3 | 5 | 0 | [#35](https://github.com/GovHub-br/gov-hub/pull/35) (individual) |
+| henriquecarv3 | 3 | 5 | 0 | [#35](https://github.com/GovHub-br/gov-hub/pull/35) |
 | WolffStein | 3 | 5 | 0 | — |
 | CADU110 | 3 | 5 | 0 | — |
 | ArtyMend07 | 4 | 4 | 0 | — |
@@ -37,52 +42,63 @@ grupo**. Nenhuma issue do épico foi atribuída a uma pessoa sozinha.
 
 ## Commits por membro
 
-Contamos commits **individuais** (sem coautor) e **pareados** (com
-`Co-authored-by`), separando quem foi o autor do commit e quem entrou como
-coautor. Merges não contam, e um commit rebaseado em várias branches conta
-uma vez (ver [Metodologia](metodologia.md)).
+Dos **72 commits** de implementação, manutenção e documentação técnica das
+entregas, **41** registram coautoria de colegas da equipe e **31** têm só um
+integrante registrado. Uma pessoa recebe uma participação por commit em que
+aparece como autora ou coautora. Um commit com três integrantes gera três
+participações. [Critérios de contagem](metodologia.md#commits).
 
-| Membro | Trio | Commits como autor | Individuais | Pareados (autor) | Pareados (coautor) | Total com participação |
+| Membro | Grupo | Como autor | Sem coautor da equipe | Com coautor da equipe | Como coautor | Participações |
 |---|---|---|---|---|---|---|
-| FelipeFreire-gf | 1 | 2 | 0 | 2 | 23 | **25** |
-| leozinlima | 1 | 13 | 0 | 13 | 12 | **25** |
-| MateuSansete | 1 | 10 | 0 | 10 | 15 | **25** |
+| FelipeFreire-gf | 1 | 2 | 0 | 2 | 22 | **24** |
+| leozinlima | 1 | 12 | 0 | 12 | 12 | **24** |
+| MateuSansete | 1 | 11 | 1 | 10 | 14 | **25** |
 | jsalless | 2 | 3 | 1 | 2 | 4 | **7** |
 | PedrooCamilo | 2 | 3 | 0 | 3 | 3 | **6** |
 | maaduh | 2 | 2 | 1 | 1 | 5 | **7** |
-| henriquecarv3 | 3 | 9 | 9 | 0 | 0 | **9** |
-| WolffStein | 3 | 10 | 10 | 0 | 0 | **10** |
-| CADU110 | 3 | 5 | 5 | 0 | 0 | **5** |
+| henriquecarv3 | 3 | 8 | 8 | 0 | 0 | **8** |
+| WolffStein | 3 | 11 | 11 | 0 | 0 | **11** |
+| CADU110 | 3 | 7 | 7 | 0 | 0 | **7** |
 | ArtyMend07 | 4 | 5 | 0 | 5 | 6 | **11** |
-| johnaopedro | 4 | 10 | 4 | 6 | 5 | **15** |
+| johnaopedro | 4 | 8 | 2 | 6 | 5 | **13** |
 | gabrielfreitass1 | 4 | 0 | 0 | 0 | 9 | **9** |
 | frmiza | 4 | 0 | 0 | 0 | 11 | **11** |
-| **Total** | | **72** | **30** | **42** | | |
+| **Total** | | **72** | **31** | **41** | **91** | **163** |
 
 ### Pares mais frequentes
 
-| Par | Commits juntos |
+Cada linha conta os commits em que uma pessoa da dupla foi autora e a outra
+foi coautora. Por exemplo, em um commit de Felipe com Leo e Mateus como
+coautores, entram as duplas Felipe–Leo e Felipe–Mateus.
+
+| Dupla | Commits como autor e coautor |
 |---|---|
-| leozinlima + MateuSansete | 23 |
-| FelipeFreire-gf + leozinlima | 15 |
+| MateuSansete + leozinlima | 22 |
+| FelipeFreire-gf + leozinlima | 14 |
 | FelipeFreire-gf + MateuSansete | 12 |
 | ArtyMend07 + johnaopedro | 11 |
 | frmiza + johnaopedro | 6 |
-| gabrielfreitass1 + johnaopedro | 5 |
 | ArtyMend07 + frmiza | 5 |
-| jsalless + PedrooCamilo | 5 |
+| gabrielfreitass1 + johnaopedro | 5 |
+| PedrooCamilo + jsalless | 5 |
 | ArtyMend07 + gabrielfreitass1 | 4 |
 | PedrooCamilo + maaduh | 4 |
 | jsalless + maaduh | 3 |
 
-!!! tip "Lendo os números"
-    O trio 3 não registrou coautoria nos commits: os três trabalharam em
-    conjunto, mas cada um commitou a sua parte (teste, implementação,
-    validação), o que aparece como commit individual. Já gabrielfreitass1 e
-    frmiza aparecem só como coautores, nos commits feitos por ArtyMend07 e
-    johnaopedro: a contribuição deles está toda em pareamento.
+!!! tip "Como ler a participação"
+    Na entrega de contratos ativos, WolffStein escreveu o teste, CADU110
+    implementou a DAG e henriquecarv3 acrescentou o alerta para uma unidade
+    que passou a retornar vazia. Os três aparecem como autores de commits
+    diferentes no [PR de integração](https://github.com/CADU110/gov-hub/pull/1/commits).
+    No grupo 4, gabrielfreitass1 e frmiza aparecem como coautores em 9 e 11
+    commits, respectivamente.
 
 ## PRs submetidos e aceitos por membro
+
+O levantamento conta **22 PRs**. A equipe submeteu 20 ao repositório da
+organização e abriu dois PRs de entrega no fork. Os **quatro merges**
+ocorreram no repositório da organização. O [PR #49](https://github.com/GovHub-br/gov-hub/pull/49)
+recebeu aprovação e segue aberto.
 
 | Membro | Submetidos | Aceitos | PRs |
 |---|---|---|---|
@@ -101,17 +117,22 @@ uma vez (ver [Metodologia](metodologia.md)).
 | frmiza | 0 | 0 | — |
 | **Total** | **22** | **4** | |
 
-Quem abre o PR é uma pessoa do trio, mas o PR carrega o trabalho do trio
-inteiro: por isso membros com zero PRs aparecem com commits nos PRs dos
-colegas (por exemplo, johnaopedro é autor de commits do [#52](https://github.com/GovHub-br/gov-hub/pull/52) e do [#57](https://github.com/GovHub-br/gov-hub/pull/57)).
+A tabela atribui cada PR a quem o abriu. Os commits mostram os demais
+participantes. Por exemplo, johnaopedro é autor de commits nos PRs
+[#52](https://github.com/GovHub-br/gov-hub/pull/52/commits) e
+[#57](https://github.com/GovHub-br/gov-hub/pull/57/commits), abertos por ArtyMend07.
 
 ## PRs por situação
 
 ```mermaid
 pie showData
-    title PRs da equipe (22)
-    "Aceitos" : 4
+    title Situação dos 22 PRs em 01/12/2026
+    "Integrados" : 4
     "Aprovado, aguardando merge" : 1
-    "Em revisão" : 16
+    "Com alterações solicitadas" : 1
+    "Demais abertos" : 15
     "Fechado sem merge" : 1
 ```
+
+O [PR #50](https://github.com/GovHub-br/gov-hub/pull/50) recebeu um pedido de alterações.
+Dos outros 15 abertos sem aprovação, 14 estão na organização e um está no fork.

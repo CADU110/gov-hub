@@ -21,13 +21,13 @@ feature.
 Em 25 e 26/11, `contratos.comprasnet.gov.br` passou a resetar toda conexão
 logo depois do TLS, de duas redes diferentes, inclusive na página inicial.
 
-**Efeito:** o trio 3 não conseguiu fazer a medição contra a API que as issues
-[#27](https://github.com/GovHub-br/gov-hub/issues/27) (arquivos) e [#30](https://github.com/GovHub-br/gov-hub/issues/30) (terceirizados) pedem.
-
-**Como lidamos:** a estrutura do payload foi lida do código-fonte público do
-Comprasnet Contratos; a medição ficou reproduzível por script e por teste de
-integração, para ser refeita quando a API voltar; e a DAG de terceirizados
-foi entregue desligada no `dag_selector` ([#84](https://github.com/GovHub-br/gov-hub/pull/84)).
+O grupo 3 adiou as medições de arquivos e terceirizados e consultou o
+código-fonte público do Comprasnet Contratos para identificar os campos.
+Em 01/12, a API voltou a responder. O grupo conferiu os anexos contra a raw
+e registrou uma falha na gravação de um campo nulo no Postgres.
+A amostra de terceirizados confirmou os 19 campos previstos e a unicidade de
+`id`, o que permitiu habilitar a DAG no PR.
+[Medição de arquivos](https://github.com/CADU110/gov-hub/blob/944cba1878f9eb6035d1fe27b9ae656ea9af522a/docs/notas/contratos-gov-ingestao.md) · [PR de terceirizados](https://github.com/GovHub-br/gov-hub/pull/84)
 
 ## Dados da fonte diferentes do que o catálogo previa
 
@@ -36,33 +36,34 @@ foi entregue desligada no `dag_selector` ([#84](https://github.com/GovHub-br/gov
 - Valores monetários chegam como texto em formato brasileiro
   (`"7.532.888,13"`), e campos terminados em `_id` trazem rótulo de texto em
   vez de código.
-- Quatro entidades (terceirizados, despesas acessórias, ocorrências,
-  domicílio bancário) vieram vazias em todas as amostras, então a chave
-  primária delas é hipótese.
+- Despesas acessórias e ocorrências vieram vazias nas amostras documentadas.
+  Para domicílio bancário, em 01/12, um dos 40 contratos consultados retornou
+  dados e permitiu confirmar o formato. A unicidade da chave segue pendente de
+  validação. [Medição de domicílio bancário](https://github.com/CADU110/gov-hub/commit/8427361e16cc9b9a13d8a494ff250817de1915b3)
 - Várias entidades têm dado pessoal (nome, CPF mascarado, e-mail, telefone).
   A classificação no catálogo foi revista e um teste garante que o log da DAG
   não expõe valores do payload.
 
 ## Fila de revisão no upstream
 
-Dos 19 PRs que a equipe abriu no upstream, 4 tiveram merge até 30/11. Dos
-outros 15, um está aprovado aguardando a ordem de merge e a maioria ainda
-espera a primeira revisão. Em alguns PRs, a revisão automática do Copilot não
+Em 01/12, dos 20 PRs que a equipe abriu no upstream, 4 já tinham merge.
+Entre os 16 abertos, o #49 estava aprovado, o #50 tinha mudanças solicitadas
+e 14 aguardavam aprovação. Em alguns PRs, a revisão automática do Copilot não
 rodou porque a cota de quem a pediu tinha acabado.
 
-**Efeito:** só 1 das 19 issues está fechada no GitHub, porque as issues fecham
-quando o PR entra na `main` do upstream. Enquanto os PRs esperam, a `main`
+Em 01/12, apenas a [issue #17](https://github.com/GovHub-br/gov-hub/issues/17)
+estava fechada. Enquanto os PRs esperam, a `main`
 avança e eles entram em conflito (o [#55](https://github.com/GovHub-br/gov-hub/pull/55) chegou a ficar 40 commits atrás).
 
-**Como lidamos:** revisão cruzada entre trios para manter os PRs sem conflito
+**Como lidamos:** revisão cruzada entre grupos para manter os PRs sem conflito
 (ver [Organização](organizacao.md)) e a ordem de merge combinada com o
 revisor.
 
-## Dependência entre trios e branches empilhadas
+## Dependência entre grupos e branches empilhadas
 
 A cadeia de DAGs tem dependência real: contratos dependem de UGs,
-sub-recursos dependem de contratos. Na sprint 1, o trio 3 precisou esperar o
-trio 2. Depois, as branches dos sub-recursos foram empilhadas, e o PR de
+sub-recursos dependem de contratos. Na sprint 1, o grupo 3 precisou esperar o
+grupo 2. Depois, as branches dos sub-recursos foram empilhadas, e o PR de
 arquivos aberto contra a `main` mostraria 25 arquivos e cerca de 3.700
 linhas, das quais só quatro eram da issue.
 
@@ -79,7 +80,7 @@ O quadro abaixo mapeia a dependência entre as issues:
 
 [Abrir o quadro no Miro](https://miro.com/app/board/uXjVHit7BLY=/?share_link_id=984461225087){ target="_blank" rel="noopener" }
 
-**Como lidamos:** PR interno no fork para integrar o trabalho entre trios e
+**Como lidamos:** PR interno no fork para integrar o trabalho entre grupos e
 ordem de merge registrada; os PRs que mostrariam diff inflado ficaram para
 depois do merge do anterior.
 

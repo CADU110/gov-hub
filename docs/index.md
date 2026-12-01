@@ -25,19 +25,19 @@ são abertos contra o repositório da organização,
 | | Total |
 |---|---|
 | Sprints | 4 |
+| Equipe | 13 integrantes em quatro grupos |
 | Issues planejadas para a equipe | 19 ([#15](https://github.com/GovHub-br/gov-hub/issues/15) a [#33](https://github.com/GovHub-br/gov-hub/issues/33)) |
-| Issues com implementação entregue | 19 de 19 (17 com PR aberto, 2 em branch aguardando a ordem de merge) |
-| Issues fechadas no GitHub | 1 ([#17](https://github.com/GovHub-br/gov-hub/issues/17)) — as demais fecham quando o PR entrar na `main` do upstream |
+| Issues com trabalho em branch | 19 de 19 (17 com PR submetido ao repositório da organização, 2 aguardando PR próprio) |
+| Issues fechadas no GitHub | 1 ([#17](https://github.com/GovHub-br/gov-hub/issues/17)) |
 | PRs submetidos | 22 (20 no upstream, 2 internos ao fork) |
 | PRs aceitos (merge) | 4 (no upstream) |
 | PRs aprovados aguardando merge | 1 ([#49](https://github.com/GovHub-br/gov-hub/pull/49)) |
-| Commits da equipe (sem merges, deduplicados) | 72 |
-| Commits feitos em par (com `Co-authored-by`) | 42 de 72 (58%) |
+| Commits da equipe nas entregas técnicas | 72 |
+| Commits com coautoria registrada de colegas da equipe | 41 de 72 (57%) |
 | DAGs de ingestão novas | 18 entidades do `contratos_gov` |
 
-!!! info "Números de 30/11/2026"
-    Os números foram levantados pela API do GitHub em 30/11/2026. A forma de
-    contar está em [Metodologia dos números](apresentacao/metodologia.md).
+!!! info "Números de 01/12/2026"
+    Os dados vêm das branches de trabalho e dos PRs no GitHub. O recorte está em [Metodologia dos números](apresentacao/metodologia.md).
 
 ## Por onde começar
 
