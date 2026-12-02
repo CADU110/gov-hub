@@ -163,7 +163,7 @@ entidades:
         observacao: >-
           A origem entrega a natureza detalhada de 8 dígitos, não a forma curta
           de 6 usada em parte dos relatórios do SIAFI.
-
+  
   grupo_material:
     descricao: >-
       Grupos da hierarquia do catálogo de materiais.
@@ -249,7 +249,7 @@ entidades:
     origem_atual: compras_gov.raw_divisao_servico
     chave_primaria: [codigodivisao]
     classificacao: publico
-    chaves: []
+    chaves: [] 
 
   grupo_servico:
     descricao: >-
@@ -261,7 +261,7 @@ entidades:
     chave_primaria: [codigogrupo]
     classificacao: publico
     chaves: []
-
+  
   classe_servico:
     descricao: >-
       Classes da hierarquia do catálogo de serviços.
@@ -331,7 +331,7 @@ entidades:
     origem_atual: compras_gov.raw_pgc_agregacao
     chave_primaria: []
     classificacao: publico
-    chaves:
+    chaves: 
       - chave: nu_cnpj
         coluna: orgao
         verificado: true
@@ -346,7 +346,7 @@ entidades:
     origem_atual: compras_gov.raw_pgc_detalhe
     chave_primaria: []
     classificacao: publico
-    chaves:
+    chaves: 
       - chave: nu_cnpj
         coluna: orgao
         verificado: true
@@ -361,7 +361,7 @@ entidades:
     origem_atual: compras_gov.raw_pgc_detalhe_catalogo
     chave_primaria: []
     classificacao: publico
-    chaves:
+    chaves: 
       - chave: nu_cnpj
         coluna: orgao
         verificado: true
